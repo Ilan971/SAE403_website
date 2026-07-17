@@ -91,15 +91,15 @@
          <span class="text-blue-400 font-bold tracking-widest animate-pulse drop-shadow-[0_0_10px_rgba(59,130,246,0.8)]">CHARGEMENT...</span>
       </div>
       <div class="overflow-x-auto pb-4">
-        <table class="w-full text-left border-collapse">
+        <table class="w-full text-left border-collapse" style="min-width: 900px;">
           <thead class="bg-white/5 border-b border-white/10">
             <tr class="text-gray-300 text-xs tracking-widest">
-              <th scope="col" class="py-5 px-8 font-bold uppercase">Titre</th>
-              <th scope="col" class="py-5 px-8 font-bold uppercase">Description</th>
-              <th scope="col" class="py-5 px-8 font-bold uppercase">Semestre</th>
-              <th scope="col" class="py-5 px-8 font-bold uppercase">Année</th>
+              <th scope="col" class="py-5 px-8 font-bold uppercase whitespace-nowrap">Titre</th>
+              <th scope="col" class="py-5 px-8 font-bold uppercase whitespace-nowrap">Description</th>
+              <th scope="col" class="py-5 px-8 font-bold uppercase whitespace-nowrap">Semestre</th>
+              <th scope="col" class="py-5 px-8 font-bold uppercase whitespace-nowrap">Année</th>
               <th scope="col" class="py-5 px-8 font-bold uppercase">Date Limite</th>
-              <th scope="col" class="py-5 px-8 font-bold uppercase text-right">Actions</th>
+              <th scope="col" class="py-5 px-8 font-bold uppercase text-right whitespace-nowrap">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-white/5 text-[13px]">
@@ -112,12 +112,12 @@
               <td class="py-5 px-8 text-gray-400 max-w-xs truncate" :title="sae.description">
                 {{ sae.description }}
               </td>
-              <td class="py-5 px-8">
+              <td class="py-5 px-8 whitespace-nowrap">
                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold leading-none bg-blue-500/10 text-blue-400 border border-blue-500/20 shadow-[0_0_10px_rgba(59,130,246,0.1)]">
                   Semestre {{ sae.semestre }}
                 </span>
               </td>
-              <td class="py-5 px-8 text-gray-400 font-medium">
+              <td class="py-5 px-8 text-gray-400 font-medium whitespace-nowrap">
                 {{ sae.anneeUniversitaire }}
               </td>
               <td class="py-5 px-8 text-gray-400 font-medium whitespace-nowrap">
@@ -127,7 +127,7 @@
                 </span>
                 <span v-else class="text-gray-500 italic">Non définie</span>
               </td>
-              <td class="py-5 px-8 text-right font-bold space-x-6">
+              <td class="py-5 px-8 text-right font-bold space-x-6 whitespace-nowrap">
                 <router-link :to="authStore.user?.role === 'ROLE_ADMIN' ? `/sae/${sae.id}` : `/teacher/sae/${sae.id}`" class="text-blue-400 hover:text-blue-300 transition-colors cursor-pointer">Détails</router-link>
                 <button @click="openEditModal(sae)" class="text-gray-400 hover:text-white transition-colors">Modifier</button>
                 <button @click="deleteSae(sae.id)" class="text-red-400 hover:text-red-300 transition-colors">Supprimer</button>
