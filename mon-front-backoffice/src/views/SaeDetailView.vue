@@ -5,20 +5,17 @@
       <div>
         <div class="flex items-center gap-4 mb-3">
           <router-link :to="authStore.user?.role === 'ROLE_ADMIN' ? '/admin/sae' : '/teacher/sae'" 
-            class="flex items-center text-sm font-medium transition-colors"
-            :class="authStore.user?.role === 'ROLE_ADMIN' ? 'text-indigo-600 hover:text-indigo-800' : 'text-emerald-400 hover:text-emerald-300'">
+            class="flex items-center text-sm font-medium transition-colors text-blue-400 hover:text-blue-300">
             <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             Retour à la liste des SAE
           </router-link>
         </div>
-        <h2 class="text-3xl font-extrabold tracking-tight flex items-center gap-3"
-          :class="authStore.user?.role === 'ROLE_ADMIN' ? 'text-gray-900' : 'text-white'">
+        <h2 class="text-3xl font-extrabold tracking-tight flex items-center gap-3 text-white">
           <template v-if="!isLoading && sae">
             {{ sae.titre }}
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border shadow-sm ml-2"
-              :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-indigo-100 text-indigo-800 border-indigo-200' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border shadow-sm ml-2 bg-blue-500/10 text-blue-400 border-blue-500/20">
               Semestre {{ sae.semestre }}
             </span>
           </template>
@@ -62,8 +59,7 @@
                 <h3 class="text-base font-semibold leading-6" :class="titleClass">Documents de référence</h3>
               </div>
               <button @click="openDocModal" 
-                class="text-sm font-bold flex items-center px-4 py-2 rounded-xl transition-all shadow-lg"
-                :class="authStore.user?.role === 'ROLE_ADMIN' ? 'text-indigo-600 bg-indigo-100 hover:bg-indigo-100' : 'text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 ring-1 ring-emerald-500/30'">
+                class="text-sm font-bold flex items-center px-4 py-2 rounded-xl transition-all shadow-lg text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 ring-1 ring-blue-500/30">
                 <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
@@ -72,17 +68,16 @@
             </div>
             
             <div class="p-0">
-              <ul v-if="referenceDocs.length > 0" class="divide-y" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'divide-gray-100' : 'divide-white/5'">
-                <li v-for="doc in referenceDocs" :key="doc.id" class="px-6 py-4 flex items-center justify-between transition-colors group" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'hover:bg-gray-50' : 'hover:bg-white/5'">
+              <ul v-if="referenceDocs.length > 0" class="divide-y divide-white/5">
+                <li v-for="doc in referenceDocs" :key="doc.id" class="px-6 py-4 flex items-center justify-between transition-colors group hover:bg-white/5">
                   <div class="flex items-center">
-                    <div class="flex-shrink-0 h-10 w-10 rounded-xl flex items-center justify-center border"
-                      :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-indigo-50 text-indigo-600 border-indigo-100' : 'bg-white/5 text-emerald-400 border-white/10'">
+                    <div class="flex-shrink-0 h-10 w-10 rounded-xl flex items-center justify-center border bg-blue-500/10 text-blue-400 border-blue-500/20">
                       <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414-5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                     </div>
                     <div class="ml-4">
-                      <p class="text-sm font-bold" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'text-gray-900' : 'text-gray-200'">{{ doc.nom }}</p>
+                      <p class="text-sm font-bold text-gray-200">{{ doc.nom }}</p>
                       <div class="flex items-center mt-1">
                         <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider" 
                               :class="{
@@ -109,7 +104,7 @@
                   </div>
                 </li>
               </ul>
-              <div v-else class="px-6 py-12 text-center" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-white' : 'bg-[#12161E]/30'">
+              <div v-else class="px-6 py-12 text-center">
                 <p class="text-sm text-gray-400 font-medium">Aucun document associé.</p>
               </div>
             </div>
@@ -128,12 +123,12 @@
             <div class="p-6 space-y-5">
               <div>
                 <span class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Année universitaire</span>
-                <span class="font-bold px-3 py-1.5 rounded-xl text-sm" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-gray-100 text-gray-900' : 'bg-white/5 text-gray-200'">{{ sae.anneeUniversitaire }}</span>
+                <span class="font-bold px-3 py-1.5 rounded-xl text-sm bg-white/5 text-gray-200">{{ sae.anneeUniversitaire }}</span>
               </div>
-              <div class="pt-5 border-t" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'border-gray-100' : 'border-white/5'">
+              <div class="pt-5 border-t border-white/5">
                 <span class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Date d'échéance</span>
-                <span class="font-bold flex items-center px-3 py-1.5 rounded-xl text-sm" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-gray-100 text-gray-900' : 'bg-white/5 text-gray-200'">
-                  <svg class="w-4 h-4 mr-2" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'text-indigo-500' : 'text-emerald-400'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <span class="font-bold flex items-center px-3 py-1.5 rounded-xl text-sm bg-white/5 text-gray-200">
+                  <svg class="w-4 h-4 mr-2 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                   {{ sae.dateEcheance ? new Date(sae.dateEcheance).toLocaleDateString('fr-FR') : 'Non définie' }}
@@ -155,21 +150,20 @@
             </div>
             
             <div class="p-0">
-              <ul v-if="sae.users && sae.users.length > 0" class="divide-y" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'divide-gray-100' : 'divide-white/5'">
-                <li v-for="user in sae.users" :key="user.id" class="px-6 py-3 flex items-center justify-between transition-colors group" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'hover:bg-gray-50' : 'hover:bg-white/5'">
+              <ul v-if="sae.users && sae.users.length > 0" class="divide-y divide-white/5">
+                <li v-for="user in sae.users" :key="user.id" class="px-6 py-3 flex items-center justify-between transition-colors group hover:bg-white/5">
                   <div class="flex items-center">
-                    <div class="flex-shrink-0 h-9 w-9 rounded-full flex items-center justify-center font-bold text-xs uppercase"
-                      :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-gray-200 text-gray-600' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'">
+                    <div class="flex-shrink-0 h-9 w-9 rounded-full flex items-center justify-center font-bold text-xs uppercase bg-blue-500/10 text-blue-400 border border-blue-500/20">
                       {{ user.prenom?.charAt(0) }}{{ user.nom?.charAt(0) }}
                     </div>
                     <div class="ml-4">
-                      <p class="text-sm font-bold" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'text-gray-900' : 'text-gray-200'">{{ user.prenom }} {{ user.nom }}</p>
+                      <p class="text-sm font-bold text-gray-200">{{ user.prenom }} {{ user.nom }}</p>
                       <p class="text-[10px] font-bold text-gray-500 tracking-wider uppercase">{{ user.role === 'ROLE_ADMIN' ? 'Administrateur' : (user.role === 'ROLE_PROF' ? 'Enseignant' : 'Étudiant') }}</p>
                     </div>
                   </div>
                 </li>
               </ul>
-              <div v-else class="px-6 py-8 text-center" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-white' : 'bg-[#12161E]/30'">
+              <div v-else class="px-6 py-8 text-center">
                 <p class="text-sm text-gray-400 font-medium">Aucun membre.</p>
               </div>
             </div>
@@ -188,8 +182,7 @@
             </svg>
             <h3 class="text-base font-semibold leading-6" :class="titleClass">Évaluation des étudiants</h3>
           </div>
-          <span v-if="studentUsers.length > 0" class="text-xs font-bold px-3 py-1 rounded-full border"
-            :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-gray-100 text-gray-500 border-gray-200' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'">
+          <span v-if="studentUsers.length > 0" class="text-xs font-bold px-3 py-1 rounded-full border bg-blue-500/10 text-blue-400 border-blue-500/20">
             {{ notedCount }}/{{ studentUsers.length }} notés
           </span>
         </div>
@@ -207,17 +200,16 @@
                   <th class="py-4 px-6 w-28 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody class="divide-y" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'divide-gray-100' : 'divide-white/5'">
-                <tr v-for="student in studentUsers" :key="'note_'+student.id" class="transition-colors group" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'hover:bg-gray-50' : 'hover:bg-white/5'">
+              <tbody class="divide-y divide-white/5">
+                <tr v-for="student in studentUsers" :key="'note_'+student.id" class="transition-colors group hover:bg-white/5">
                   <template v-if="gradeInputs[student.id]">
                     <td class="py-4 px-6">
                       <div class="flex items-center">
-                        <div class="flex-shrink-0 h-9 w-9 rounded-full flex items-center justify-center font-bold text-xs border"
-                          :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-indigo-50 text-indigo-700 border-indigo-100' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'">
+                        <div class="flex-shrink-0 h-9 w-9 rounded-full flex items-center justify-center font-bold text-xs border bg-blue-500/10 text-blue-400 border-blue-500/20">
                           {{ student.prenom?.charAt(0) }}{{ student.nom?.charAt(0) }}
                         </div>
                         <div class="ml-4">
-                          <p class="text-sm font-bold" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'text-gray-900' : 'text-gray-200'">{{ student.prenom }} {{ student.nom }}</p>
+                          <p class="text-sm font-bold text-gray-200">{{ student.prenom }} {{ student.nom }}</p>
                           <p class="text-[11px] text-gray-500 font-medium">{{ student.email }}</p>
                         </div>
                       </div>
@@ -226,8 +218,7 @@
                     <td class="py-4 px-6">
                       <div v-if="getStudentSubmission(student.id)" class="flex items-center">
                         <a :href="getStudentSubmission(student.id).cheminFichier" target="_blank" 
-                           class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-all border group/link"
-                           :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-blue-50 text-blue-600 border-blue-100 hover:bg-blue-100' : 'bg-emerald-500/5 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/10 hover:border-emerald-500/30'">
+                           class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-all border group/link bg-blue-500/10 text-blue-400 border-blue-500/20 hover:bg-blue-500/20 hover:border-blue-500/30">
                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
                            <span class="max-w-[120px] truncate">{{ getStudentSubmission(student.id).nom }}</span>
                         </a>
@@ -240,23 +231,20 @@
                     <td class="py-4 px-6 text-center">
                       <input type="number" step="0.5" min="0" max="20"
                         v-model="gradeInputs[student.id].valeur"
-                        class="w-20 rounded-xl border py-2 px-3 focus:ring-1 outline-none text-sm text-center font-bold transition-all shadow-inner"
-                        :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-white border-gray-300 text-gray-900 focus:ring-indigo-500' : 'bg-white/5 border-white/10 text-white focus:ring-emerald-500'"
+                        class="w-20 rounded-xl border py-2 px-3 focus:ring-1 outline-none text-sm text-center font-bold transition-all shadow-inner bg-white/5 border-white/10 text-white focus:ring-blue-500"
                         placeholder="—"
                       />
                     </td>
                     <td class="py-4 px-6">
                       <input type="date"
                         v-model="gradeInputs[student.id].dateNotation"
-                        class="w-40 rounded-xl border py-2 px-3 text-xs focus:ring-1 outline-none transition-all shadow-inner"
-                        :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-white border-gray-300 text-gray-900 focus:ring-indigo-500' : 'bg-white/5 border-white/10 text-white focus:ring-emerald-500 [color-scheme:dark]'"
+                        class="w-40 rounded-xl border py-2 px-3 text-xs focus:ring-1 outline-none transition-all shadow-inner bg-white/5 border-white/10 text-white focus:ring-blue-500 [color-scheme:dark]"
                       />
                     </td>
                     <td class="py-4 px-6">
                       <input type="text"
                         v-model="gradeInputs[student.id].commentaire"
-                        class="w-full rounded-xl border py-2 px-3 text-xs focus:ring-1 outline-none transition-all shadow-inner"
-                        :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-white border-gray-300 text-gray-900 focus:ring-indigo-500' : 'bg-white/5 border-white/10 text-white focus:ring-emerald-500 placeholder:text-gray-600'"
+                        class="w-full rounded-xl border py-2 px-3 text-xs focus:ring-1 outline-none transition-all shadow-inner bg-white/5 border-white/10 text-white focus:ring-blue-500 placeholder:text-gray-600"
                         placeholder="Commentaire..."
                       />
                     </td>
@@ -273,7 +261,7 @@
               </tbody>
             </table>
           </div>
-          <div v-else class="px-6 py-16 text-center" :class="authStore.user?.role === 'ROLE_ADMIN' ? 'bg-white' : 'bg-[#12161E]/30'">
+          <div v-else class="px-6 py-16 text-center">
             <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/10">
                <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
             </div>
@@ -361,10 +349,10 @@ const isLoading = ref(true);
 const isProcessing = ref(false);
 const isProcessingMembers = ref(false);
 
-const cardClass = computed(() => authStore.user?.role === 'ROLE_ADMIN' ? 'bg-white' : 'bg-[#12161E]/40 backdrop-blur-2xl border border-white/5');
-const headerClass = computed(() => authStore.user?.role === 'ROLE_ADMIN' ? 'bg-gray-50 border-gray-100' : 'bg-white/5 border-white/10');
-const titleClass = computed(() => authStore.user?.role === 'ROLE_ADMIN' ? 'text-gray-900' : 'text-gray-100');
-const textClass = computed(() => authStore.user?.role === 'ROLE_ADMIN' ? 'text-gray-700' : 'text-gray-400');
+const cardClass = computed(() => 'bg-[#12161E]/40 backdrop-blur-2xl border border-white/5');
+const headerClass = computed(() => 'bg-white/5 border-white/10');
+const titleClass = computed(() => 'text-gray-100');
+const textClass = computed(() => 'text-gray-400');
 
 // -- Gestion des Notes --
 const notes = ref([]);

@@ -27,15 +27,15 @@
         <table class="min-w-full divide-y divide-white/5">
           <thead class="bg-white/5 border-b border-white/10">
             <tr>
-              <th scope="col" class="py-4 pl-6 pr-3 text-left text-[12px] font-bold text-gray-300 uppercase tracking-wider">Identité</th>
-              <th scope="col" class="px-3 py-4 text-left text-[12px] font-bold text-gray-300 uppercase tracking-wider">Email</th>
-              <th scope="col" class="px-3 py-4 text-left text-[12px] font-bold text-gray-300 uppercase tracking-wider">Rôle</th>
-              <th scope="col" class="relative py-4 pl-3 pr-6 text-right text-[12px] font-bold text-gray-300 uppercase tracking-wider">Actions</th>
+              <th scope="col" class="py-4 px-6 text-left text-[12px] font-bold text-gray-300 uppercase tracking-wider whitespace-nowrap">Identité</th>
+              <th scope="col" class="py-4 px-6 text-left text-[12px] font-bold text-gray-300 uppercase tracking-wider whitespace-nowrap">Email</th>
+              <th scope="col" class="py-4 px-6 text-left text-[12px] font-bold text-gray-300 uppercase tracking-wider whitespace-nowrap">Rôle</th>
+              <th scope="col" class="py-4 px-6 text-center text-[12px] font-bold text-gray-300 uppercase tracking-wider whitespace-nowrap">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-white/5 bg-transparent">
             <tr v-for="user in users" :key="user.id" class="hover:bg-white/5 transition-colors duration-150 group">
-              <td class="whitespace-nowrap py-5 pl-6 pr-3 text-sm">
+              <td class="whitespace-nowrap py-5 px-6 text-sm">
                 <div class="flex items-center">
                   <div class="h-10 w-10 flex-shrink-0 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-sm ring-2 ring-blue-500/30">
                     {{ user.prenom.charAt(0).toUpperCase() }}{{ user.nom.charAt(0).toUpperCase() }}
@@ -45,10 +45,10 @@
                   </div>
                 </div>
               </td>
-              <td class="whitespace-nowrap px-3 py-5 text-sm font-medium text-gray-400">
+              <td class="whitespace-nowrap px-6 py-5 text-sm font-medium text-gray-400">
                 {{ user.email }}
               </td>
-              <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-400">
+              <td class="whitespace-nowrap px-6 py-5 text-sm text-gray-400">
                 <span class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-bold tracking-wide" 
                       :class="{
                         'bg-[#7C5CFC]/20 text-[#9b82fd] border border-[#7C5CFC]/30': user.role === 'ROLE_ADMIN',
@@ -58,7 +58,7 @@
                   {{ user.role === 'ROLE_ADMIN' ? 'Admin' : user.role === 'ROLE_PROF' ? 'Professeur' : 'Étudiant' }}
                 </span>
               </td>
-              <td class="relative whitespace-nowrap py-5 pl-3 pr-6 text-right text-sm font-medium">
+              <td class="whitespace-nowrap py-5 px-6 text-center text-sm font-medium">
                 <button @click="openEditModal(user)" class="text-blue-400 hover:text-blue-300 mr-5 transition-colors font-bold">Modifier</button>
                 <button @click="deleteUser(user.id)" class="text-red-400 hover:text-red-300 transition-colors font-bold">Supprimer</button>
               </td>
