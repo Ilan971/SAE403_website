@@ -1,7 +1,7 @@
 <template>
-  <div class="min-h-screen bg-[#0A0D14] text-white font-sans overflow-x-hidden">
+  <div class="min-h-screen bg-white text-gray-900 font-sans overflow-x-hidden">
     <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0A0D14]/80 backdrop-blur-2xl border-b border-white/5">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-2xl border-b border-gray-200">
       <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
@@ -9,18 +9,18 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
             </svg>
           </div>
-          <span class="text-lg font-extrabold tracking-wide">Bosto<span class="text-blue-400">campus</span></span>
+          <span class="text-lg font-extrabold tracking-wide text-gray-900">Bosto<span class="text-blue-600">campus</span></span>
         </div>
-        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
-          <a href="#projets" class="hover:text-white transition-colors">Projets SAE</a>
-          <a href="#formation" class="hover:text-white transition-colors">Formation MMI</a>
-          <a href="#campus" class="hover:text-white transition-colors">Le Campus</a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
+          <a href="#projets" class="hover:text-gray-900 transition-colors">Projets SAE</a>
+          <a href="#formation" class="hover:text-gray-900 transition-colors">Formation MMI</a>
+          <a href="#campus" class="hover:text-gray-900 transition-colors">Le Campus</a>
         </div>
         <div class="flex items-center gap-4">
-          <router-link to="/login" class="px-7 py-3 text-[15px] font-extrabold text-cyan-400 border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 hover:text-cyan-300 hover:border-cyan-400 hover:-translate-y-0.5 rounded-xl transition-all">
+          <router-link to="/login" class="px-7 py-3 text-[15px] font-extrabold text-blue-600 border border-blue-500/40 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 hover:border-blue-500 hover:-translate-y-0.5 rounded-xl transition-all">
             Connexion
           </router-link>
-          <router-link to="/register" class="px-7 py-3 text-[15px] font-extrabold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 rounded-xl shadow-lg shadow-purple-500/30 hover:-translate-y-0.5 transition-all">
+          <router-link to="/register" class="px-7 py-3 text-[15px] font-extrabold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 rounded-xl shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 transition-all">
             S'inscrire
           </router-link>
         </div>
@@ -30,30 +30,30 @@
     <!-- Hero Section -->
     <section class="relative pt-32 pb-24 px-6 overflow-hidden min-h-[90vh] flex items-center">
       <!-- Ambient glow -->
-      <div class="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-blue-600/20 blur-[150px] rounded-full pointer-events-none"></div>
-      <div class="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-purple-600/15 blur-[150px] rounded-full pointer-events-none"></div>
-      <div class="absolute top-[30%] left-[50%] w-[400px] h-[400px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+      <div class="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-blue-100/60 blur-[150px] rounded-full pointer-events-none"></div>
+      <div class="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-blue-50/80 blur-[150px] rounded-full pointer-events-none"></div>
+      <div class="absolute top-[30%] left-[50%] w-[400px] h-[400px] bg-blue-100/40 blur-[120px] rounded-full pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto w-full relative z-10">
         <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-2 text-sm font-bold text-blue-400 mb-8">
-            <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+          <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-2 text-sm font-bold text-blue-600 mb-8">
+            <span class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
             Formation MMI — BUT Métiers du Multimédia et de l'Internet
           </div>
           <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] tracking-tight mb-8">
             Découvrez les
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-500"> projets SAE </span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-blue-500 to-blue-700"> projets SAE </span>
             de nos étudiants
           </h1>
-          <p class="text-xl text-gray-400 leading-relaxed mb-12 max-w-2xl">
+          <p class="text-xl text-gray-500 leading-relaxed mb-12 max-w-2xl">
             Explorez les réalisations de la formation MMI : développement web, design UX/UI,
             audiovisuel, communication digitale et bien plus encore.
           </p>
           <div class="flex flex-wrap gap-5 mt-6">
-            <a href="#projets" class="px-10 py-5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-2xl text-lg font-extrabold shadow-xl shadow-blue-500/30 transition-all hover:-translate-y-1">
+            <a href="#projets" class="px-10 py-5 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 rounded-2xl text-lg font-extrabold text-white shadow-xl shadow-blue-500/30 transition-all hover:-translate-y-1">
               Explorer les projets
             </a>
-            <a href="#formation" class="px-10 py-5 border-2 border-emerald-500/50 text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 hover:border-emerald-400 hover:text-emerald-300 rounded-2xl text-lg font-extrabold transition-all hover:-translate-y-1">
+            <a href="#formation" class="px-10 py-5 border-2 border-blue-500 text-blue-600 bg-blue-50 hover:bg-blue-100 hover:border-blue-600 hover:text-blue-700 rounded-2xl text-lg font-extrabold transition-all hover:-translate-y-1">
               En savoir plus
             </a>
           </div>
@@ -62,15 +62,15 @@
         <!-- Stats flottants -->
         <div class="grid grid-cols-3 gap-6 mt-20 max-w-lg">
           <div class="text-center">
-            <p class="text-3xl font-extrabold text-white">{{ saes.length || '—' }}</p>
+            <p class="text-3xl font-extrabold text-gray-900">{{ saes.length || '—' }}</p>
             <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1">Projets SAE</p>
           </div>
-          <div class="text-center border-x border-white/10">
-            <p class="text-3xl font-extrabold text-white">3</p>
+          <div class="text-center border-x border-gray-200">
+            <p class="text-3xl font-extrabold text-gray-900">3</p>
             <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1">Années</p>
           </div>
           <div class="text-center">
-            <p class="text-3xl font-extrabold text-white">MMI</p>
+            <p class="text-3xl font-extrabold text-gray-900">MMI</p>
             <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1">Formation</p>
           </div>
         </div>
@@ -81,18 +81,18 @@
     <section id="projets" class="py-24 px-6 relative">
       <div class="max-w-7xl mx-auto">
         <div class="text-center mb-16">
-          <span class="text-sm font-bold text-blue-400 uppercase tracking-widest">Portfolio</span>
-          <h2 class="text-4xl md:text-5xl font-extrabold mt-4 tracking-tight">Projets SAE publiés</h2>
-          <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">Les Situations d'Apprentissage et d'Évaluation réalisées par nos étudiants tout au long de leur cursus.</p>
+          <span class="text-sm font-bold text-blue-600 uppercase tracking-widest">Portfolio</span>
+          <h2 class="text-4xl md:text-5xl font-extrabold mt-4 tracking-tight text-gray-900">Projets SAE publiés</h2>
+          <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-lg">Les Situations d’Apprentissage et d’Évaluation réalisées par nos étudiants tout au long de leur cursus.</p>
         </div>
 
         <div v-if="isLoading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div v-for="i in 6" :key="i" class="bg-[#12161E] rounded-3xl h-[320px] animate-pulse border border-white/5"></div>
+          <div v-for="i in 6" :key="i" class="bg-gray-100 rounded-3xl h-[320px] animate-pulse border border-gray-200"></div>
         </div>
 
         <div v-else-if="saes.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <div v-for="(sae, index) in saes" :key="sae.id" 
-               class="group bg-[#12161E] rounded-3xl border border-white/5 overflow-hidden hover:border-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 hover:-translate-y-2 flex flex-col">
+               class="group bg-white rounded-3xl border border-gray-200 overflow-hidden hover:border-blue-400 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 hover:-translate-y-2 flex flex-col">
             <!-- Cover -->
             <div class="h-48 w-full relative overflow-hidden">
               <div class="absolute inset-0 bg-gradient-to-br opacity-80 z-10"
@@ -104,17 +104,17 @@
             <!-- Content -->
             <div class="p-6 flex flex-col flex-1">
               <div class="flex items-center gap-2 mb-3">
-                <span class="bg-blue-500/10 text-blue-400 text-[11px] uppercase tracking-wider font-bold px-2.5 py-1 rounded-md border border-blue-500/20">Semestre {{ sae.semestre }}</span>
-                <span class="bg-white/5 text-gray-400 text-[11px] uppercase tracking-wider font-bold px-2.5 py-1 rounded-md border border-white/5">{{ sae.anneeUniversitaire }}</span>
+                <span class="bg-blue-50 text-blue-600 text-[11px] uppercase tracking-wider font-bold px-2.5 py-1 rounded-md border border-blue-200">Semestre {{ sae.semestre }}</span>
+                <span class="bg-gray-100 text-gray-600 text-[11px] uppercase tracking-wider font-bold px-2.5 py-1 rounded-md border border-gray-200">{{ sae.anneeUniversitaire }}</span>
               </div>
-              <h3 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors leading-tight mb-3">{{ sae.titre }}</h3>
+              <h3 class="text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors leading-tight mb-3">{{ sae.titre }}</h3>
               <p class="text-sm text-gray-500 line-clamp-2 flex-1">{{ sae.description || 'Projet réalisé dans le cadre de la formation MMI.' }}</p>
-              <div class="mt-5 pt-4 border-t border-white/5 flex justify-between items-center">
+              <div class="mt-5 pt-4 border-t border-gray-200 flex justify-between items-center">
                 <span class="text-xs text-gray-500 font-medium">
                   <svg class="w-4 h-4 inline mr-1 -mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                   {{ formatDate(sae.dateEcheance) }}
                 </span>
-                <span class="text-blue-400 text-sm font-bold flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="text-blue-600 text-sm font-bold flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
                   Voir plus
                   <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </span>
@@ -131,22 +131,22 @@
 
     <!-- Formation MMI Section -->
     <section id="formation" class="py-24 px-6 relative">
-      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-600/5 to-transparent pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-50 to-transparent pointer-events-none"></div>
       <div class="max-w-7xl mx-auto relative z-10">
         <div class="text-center mb-16">
-          <span class="text-sm font-bold text-purple-400 uppercase tracking-widest">Formation</span>
+          <span class="text-sm font-bold text-blue-600 uppercase tracking-widest">Formation</span>
           <h2 class="text-4xl md:text-5xl font-extrabold mt-4 tracking-tight">BUT MMI en 3 ans</h2>
-          <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">Un parcours complet pour devenir un professionnel polyvalent du numérique.</p>
+          <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-lg">Un parcours complet pour devenir un professionnel polyvalent du numérique.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div v-for="(comp, i) in competences" :key="i" 
-               class="bg-[#12161E] rounded-3xl p-8 border border-white/5 hover:border-purple-500/20 transition-all duration-300 group hover:-translate-y-1">
+               class="bg-white rounded-3xl p-8 border border-gray-200 hover:border-blue-400 transition-all duration-300 group hover:-translate-y-1 hover:shadow-lg">
             <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110 group-hover:rotate-3"
                  :class="comp.bgClass">
               <component :is="comp.iconComponent" class="w-7 h-7 text-white" />
             </div>
-            <h3 class="text-lg font-bold text-white mb-3">{{ comp.title }}</h3>
+            <h3 class="text-lg font-bold text-gray-900 mb-3">{{ comp.title }}</h3>
             <p class="text-sm text-gray-500 leading-relaxed">{{ comp.description }}</p>
           </div>
         </div>
@@ -156,14 +156,14 @@
     <!-- Campus Section -->
     <section id="campus" class="py-24 px-6 relative">
       <div class="max-w-7xl mx-auto">
-        <div class="bg-[#12161E] rounded-[32px] border border-white/5 overflow-hidden relative">
-          <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 blur-[150px] rounded-full pointer-events-none"></div>
+        <div class="bg-gray-50 rounded-[32px] border border-gray-200 overflow-hidden relative">
+          <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/50 blur-[150px] rounded-full pointer-events-none"></div>
           
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
             <div class="p-12 lg:p-16 flex flex-col justify-center relative z-10">
-              <span class="text-sm font-bold text-emerald-400 uppercase tracking-widest mb-4">Notre Campus</span>
+              <span class="text-sm font-bold text-blue-600 uppercase tracking-widest mb-4">Notre Campus</span>
               <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-6">Un environnement propice à la créativité</h2>
-              <p class="text-gray-400 leading-relaxed mb-8">
+              <p class="text-gray-500 leading-relaxed mb-8">
                 Le département MMI offre des équipements de pointe : studios audiovisuels, 
                 salles informatiques, espaces de coworking et laboratoires créatifs. 
                 Nos étudiants bénéficient d'un cadre moderne et stimulant pour développer 
@@ -171,32 +171,32 @@
               </p>
               <div class="grid grid-cols-2 gap-6">
                 <div>
-                  <p class="text-2xl font-extrabold text-white">120+</p>
+                  <p class="text-2xl font-extrabold text-gray-900">120+</p>
                   <p class="text-sm text-gray-500 font-medium mt-1">Étudiants par promotion</p>
                 </div>
                 <div>
-                  <p class="text-2xl font-extrabold text-white">15+</p>
+                  <p class="text-2xl font-extrabold text-gray-900">15+</p>
                   <p class="text-sm text-gray-500 font-medium mt-1">Enseignants spécialisés</p>
                 </div>
                 <div>
-                  <p class="text-2xl font-extrabold text-white">92%</p>
+                  <p class="text-2xl font-extrabold text-gray-900">92%</p>
                   <p class="text-sm text-gray-500 font-medium mt-1">Taux d'insertion</p>
                 </div>
                 <div>
-                  <p class="text-2xl font-extrabold text-white">6</p>
+                  <p class="text-2xl font-extrabold text-gray-900">6</p>
                   <p class="text-sm text-gray-500 font-medium mt-1">Semestres de formation</p>
                 </div>
               </div>
             </div>
-            <div class="h-80 lg:h-auto bg-gradient-to-br from-indigo-600/30 to-purple-600/30 flex items-center justify-center">
-              <div class="text-center px-8">
-                <div class="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-2xl shadow-indigo-500/30 mb-6">
+            <div class="h-80 lg:h-auto bg-gradient-to-br from-blue-600/30 to-blue-800/30 flex items-center justify-center">
+              <div class="text-center px-8 relative z-10">
+                <div class="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-2xl shadow-blue-500/30 mb-6">
                   <svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                   </svg>
                 </div>
-                <p class="text-2xl font-extrabold text-white">IUT — Département MMI</p>
-                <p class="text-gray-400 mt-2">Métiers du Multimédia et de l'Internet</p>
+                <p class="text-2xl font-extrabold text-gray-900">IUT — Département MMI</p>
+                <p class="text-gray-700 mt-2">Métiers du Multimédia et de l'Internet</p>
               </div>
             </div>
           </div>
@@ -205,21 +205,21 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 px-6 border-t border-white/5">
+    <footer class="py-12 px-6 border-t border-gray-200">
       <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+          <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center">
             <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
             </svg>
           </div>
-          <span class="text-sm font-bold text-gray-400">Bostocampus © {{ new Date().getFullYear() }}</span>
+          <span class="text-sm font-bold text-gray-500">Bostocampus © {{ new Date().getFullYear() }}</span>
         </div>
         <div class="flex items-center gap-6 text-sm text-gray-500">
-          <router-link to="/login" class="hover:text-white transition-colors">Connexion</router-link>
-          <a href="#projets" class="hover:text-white transition-colors">Projets</a>
-          <a href="#formation" class="hover:text-white transition-colors">Formation</a>
-          <a href="#campus" class="hover:text-white transition-colors">Campus</a>
+          <router-link to="/login" class="hover:text-gray-900 transition-colors">Connexion</router-link>
+          <a href="#projets" class="hover:text-gray-900 transition-colors">Projets</a>
+          <a href="#formation" class="hover:text-gray-900 transition-colors">Formation</a>
+          <a href="#campus" class="hover:text-gray-900 transition-colors">Campus</a>
         </div>
       </div>
     </footer>
@@ -236,12 +236,12 @@ const isLoading = ref(true);
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 const coverGradients = [
-  'from-blue-600 to-indigo-700',
-  'from-purple-600 to-pink-600',
-  'from-emerald-600 to-teal-700',
-  'from-orange-500 to-red-600',
-  'from-cyan-500 to-blue-600',
-  'from-violet-600 to-purple-700',
+  'from-blue-600 to-blue-800',
+  'from-blue-500 to-blue-700',
+  'from-blue-700 to-blue-900',
+  'from-blue-400 to-blue-600',
+  'from-blue-500 to-blue-800',
+  'from-blue-600 to-blue-700',
 ];
 
 // Simple icon components
@@ -252,9 +252,9 @@ const MegaphoneIcon = { render: () => h('svg', { fill: 'none', viewBox: '0 0 24 
 
 const competences = [
   { title: 'Développement Web', description: 'HTML, CSS, JavaScript, frameworks modernes (Vue.js, React), bases de données et API.', bgClass: 'bg-blue-600', iconComponent: CodeIcon },
-  { title: 'Design UX/UI', description: 'Conception centrée utilisateur, prototypage, identité visuelle et design d\'interfaces.', bgClass: 'bg-purple-600', iconComponent: PaletteIcon },
-  { title: 'Audiovisuel', description: 'Production vidéo, montage, motion design, photographie et post-production.', bgClass: 'bg-red-500', iconComponent: VideoIcon },
-  { title: 'Communication', description: 'Stratégie digitale, réseaux sociaux, rédaction web et marketing de contenu.', bgClass: 'bg-emerald-600', iconComponent: MegaphoneIcon },
+  { title: 'Design UX/UI', description: 'Conception centrée utilisateur, prototypage, identité visuelle et design d\'interfaces.', bgClass: 'bg-blue-700', iconComponent: PaletteIcon },
+  { title: 'Audiovisuel', description: 'Production vidéo, montage, motion design, photographie et post-production.', bgClass: 'bg-blue-500', iconComponent: VideoIcon },
+  { title: 'Communication', description: 'Stratégie digitale, réseaux sociaux, rédaction web et marketing de contenu.', bgClass: 'bg-blue-800', iconComponent: MegaphoneIcon },
 ];
 
 const formatDate = (dateString) => {
