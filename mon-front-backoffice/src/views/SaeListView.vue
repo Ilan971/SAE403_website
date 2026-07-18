@@ -91,43 +91,57 @@
          <span class="text-blue-400 font-bold tracking-widest animate-pulse drop-shadow-[0_0_10px_rgba(59,130,246,0.8)]">CHARGEMENT...</span>
       </div>
       <div class="overflow-x-auto pb-4">
-        <table class="w-full text-left border-collapse" style="min-width: 900px;">
+        <table class="w-full text-left border-collapse">
           <thead class="bg-white/5 border-b border-white/10">
-            <tr class="text-gray-300 text-xs tracking-widest">
-              <th scope="col" class="py-5 px-8 font-bold uppercase whitespace-nowrap">Titre</th>
-              <th scope="col" class="py-5 px-8 font-bold uppercase whitespace-nowrap">Description</th>
-              <th scope="col" class="py-5 px-8 font-bold uppercase whitespace-nowrap">Semestre</th>
-              <th scope="col" class="py-5 px-8 font-bold uppercase whitespace-nowrap">Année</th>
-              <th scope="col" class="py-5 px-8 font-bold uppercase">Date Limite</th>
-              <th scope="col" class="py-5 px-8 font-bold uppercase text-center whitespace-nowrap">Actions</th>
+            <tr class="text-gray-300 text-[11px] tracking-widest">
+              <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Titre</th>
+              <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Description</th>
+              <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Sem.</th>
+              <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Année</th>
+              <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Date Limite</th>
+              <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap text-center">Visibilité</th>
+              <th scope="col" class="py-4 px-4 font-bold uppercase text-center whitespace-nowrap">Actions</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-white/5 text-[13px]">
+          <tbody class="divide-y divide-white/5 text-[12px]">
             <tr v-for="sae in filteredSaes" :key="sae.id" class="hover:bg-white/5 transition-colors group">
-              <td class="py-5 px-8 font-bold text-gray-100">
-                <router-link :to="authStore.user?.role === 'ROLE_ADMIN' ? `/admin/sae/${sae.id}` : `/teacher/sae/${sae.id}`" class="group-hover:text-blue-400 transition-colors cursor-pointer block">
+              <td class="py-4 px-4 font-bold text-gray-100 max-w-[180px] truncate">
+                <router-link :to="authStore.user?.role === 'ROLE_ADMIN' ? `/admin/sae/${sae.id}` : `/teacher/sae/${sae.id}`" class="group-hover:text-blue-400 transition-colors cursor-pointer block truncate">
                   {{ sae.titre }}
                 </router-link>
               </td>
-              <td class="py-5 px-8 text-gray-400 max-w-xs truncate" :title="sae.description">
+              <td class="py-4 px-4 text-gray-400 max-w-[200px] truncate" :title="sae.description">
                 {{ sae.description }}
               </td>
-              <td class="py-5 px-8 whitespace-nowrap">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold leading-none bg-blue-500/10 text-blue-400 border border-blue-500/20 shadow-[0_0_10px_rgba(59,130,246,0.1)]">
-                  Semestre {{ sae.semestre }}
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold leading-none bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                  S{{ sae.semestre }}
                 </span>
               </td>
-              <td class="py-5 px-8 text-gray-400 font-medium whitespace-nowrap">
+              <td class="py-4 px-4 text-gray-400 font-medium whitespace-nowrap">
                 {{ sae.anneeUniversitaire }}
               </td>
-              <td class="py-5 px-8 text-gray-400 font-medium whitespace-nowrap">
+              <td class="py-4 px-4 text-gray-400 font-medium whitespace-nowrap">
                 <span v-if="sae.dateEcheance" class="flex items-center">
-                  <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <svg class="w-3.5 h-3.5 mr-1.5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                   {{ new Date(sae.dateEcheance).toLocaleDateString('fr-FR') }}
                 </span>
                 <span v-else class="text-gray-500 italic">Non définie</span>
               </td>
-              <td class="py-5 px-8 text-center font-bold space-x-6 whitespace-nowrap">
+              <td class="py-4 px-4 text-center whitespace-nowrap">
+                <button 
+                  @click="togglePublish(sae)"
+                  :disabled="isProcessing"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-all"
+                  :class="sae.isPublic 
+                    ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25' 
+                    : 'bg-gray-500/10 text-gray-400 border border-gray-500/20 hover:bg-gray-500/20'"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full" :class="sae.isPublic ? 'bg-emerald-400' : 'bg-gray-500'"></span>
+                  {{ sae.isPublic ? 'Public' : 'Privé' }}
+                </button>
+              </td>
+              <td class="py-4 px-4 text-center font-bold space-x-4 whitespace-nowrap">
 
                 <button @click="openEditModal(sae)" class="text-gray-400 hover:text-white transition-colors">Modifier</button>
                 <button @click="deleteSae(sae.id)" class="text-red-400 hover:text-red-300 transition-colors">Supprimer</button>
@@ -476,6 +490,20 @@ const deleteSae = async (id) => {
     } else {
       toast.error("Une erreur serveur est survenue lors de la suppression.");
     }
+  } finally {
+    isProcessing.value = false;
+  }
+};
+
+const togglePublish = async (sae) => {
+  isProcessing.value = true;
+  try {
+    const response = await api.patch(`/sae/${sae.id}/publish`);
+    sae.isPublic = response.data.isPublic;
+    toast.success(sae.isPublic ? 'SAE publiée sur la page d\'accueil.' : 'SAE retirée de la page d\'accueil.');
+  } catch (error) {
+    console.error('Erreur lors du changement de visibilité:', error);
+    toast.error('Impossible de changer la visibilité de cette SAE.');
   } finally {
     isProcessing.value = false;
   }
