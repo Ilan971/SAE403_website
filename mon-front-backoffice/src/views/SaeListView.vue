@@ -96,10 +96,9 @@
             <tr class="text-gray-300 text-[11px] tracking-widest">
               <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Titre</th>
               <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Description</th>
-              <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Sem.</th>
+              <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">SEMESTRE</th>
               <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Année</th>
               <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap">Date Limite</th>
-              <th scope="col" class="py-4 px-4 font-bold uppercase whitespace-nowrap text-center">Visibilité</th>
               <th scope="col" class="py-4 px-4 font-bold uppercase text-center whitespace-nowrap">Actions</th>
             </tr>
           </thead>
@@ -115,7 +114,7 @@
               </td>
               <td class="py-4 px-4 whitespace-nowrap">
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold leading-none bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                  S{{ sae.semestre }}
+                  SEMESTRE {{ sae.semestre }}
                 </span>
               </td>
               <td class="py-4 px-4 text-gray-400 font-medium whitespace-nowrap">
@@ -127,19 +126,6 @@
                   {{ new Date(sae.dateEcheance).toLocaleDateString('fr-FR') }}
                 </span>
                 <span v-else class="text-gray-500 italic">Non définie</span>
-              </td>
-              <td class="py-4 px-4 text-center whitespace-nowrap">
-                <button 
-                  @click="togglePublish(sae)"
-                  :disabled="isProcessing"
-                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-all"
-                  :class="sae.isPublic 
-                    ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25' 
-                    : 'bg-gray-500/10 text-gray-400 border border-gray-500/20 hover:bg-gray-500/20'"
-                >
-                  <span class="w-1.5 h-1.5 rounded-full" :class="sae.isPublic ? 'bg-emerald-400' : 'bg-gray-500'"></span>
-                  {{ sae.isPublic ? 'Public' : 'Privé' }}
-                </button>
               </td>
               <td class="py-4 px-4 text-center font-bold space-x-4 whitespace-nowrap">
 
@@ -490,20 +476,6 @@ const deleteSae = async (id) => {
     } else {
       toast.error("Une erreur serveur est survenue lors de la suppression.");
     }
-  } finally {
-    isProcessing.value = false;
-  }
-};
-
-const togglePublish = async (sae) => {
-  isProcessing.value = true;
-  try {
-    const response = await api.patch(`/sae/${sae.id}/publish`);
-    sae.isPublic = response.data.isPublic;
-    toast.success(sae.isPublic ? 'SAE publiée sur la page d\'accueil.' : 'SAE retirée de la page d\'accueil.');
-  } catch (error) {
-    console.error('Erreur lors du changement de visibilité:', error);
-    toast.error('Impossible de changer la visibilité de cette SAE.');
   } finally {
     isProcessing.value = false;
   }
