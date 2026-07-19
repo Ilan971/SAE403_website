@@ -114,10 +114,6 @@
                   <svg class="w-4 h-4 inline mr-1 -mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                   {{ formatDate(sae.dateEcheance) }}
                 </span>
-                <span class="text-blue-600 text-sm font-bold flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  Voir plus
-                  <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                </span>
               </div>
             </div>
           </div>
@@ -262,12 +258,23 @@ const formatDate = (dateString) => {
   return new Date(dateString).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 };
 
+const mockSaes = [
+  { id: 1, titre: 'Refonte de site web vitrine', description: 'Création d\'un site web responsive pour une entreprise locale avec intégration de maquettes Figma et développement sous Vue.js.', semestre: 1, anneeUniversitaire: '2025-2026', dateEcheance: '2025-11-15' },
+  { id: 2, titre: 'Campagne de communication digitale', description: 'Élaboration d\'une stratégie Social Media complète, création de visuels et planning éditorial pour un événement culturel.', semestre: 2, anneeUniversitaire: '2025-2026', dateEcheance: '2026-03-20' },
+  { id: 3, titre: 'Court-métrage publicitaire', description: 'Scénarisation, tournage et montage d\'une vidéo promotionnelle de 2 minutes pour un produit innovant avec effets visuels.', semestre: 3, anneeUniversitaire: '2026-2027', dateEcheance: '2026-10-10' }
+];
+
 onMounted(async () => {
   try {
     const response = await axios.get(`${API_URL}/api/sae/public`);
     saes.value = response.data || [];
+    
+    if (saes.value.length === 0) {
+      saes.value = mockSaes;
+    }
   } catch (error) {
     console.error('Erreur chargement SAE publiques:', error);
+    saes.value = mockSaes;
   } finally {
     isLoading.value = false;
   }
