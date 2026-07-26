@@ -129,7 +129,8 @@
 
       <!-- Vue Enfant Étudiant -->
       <div class="flex-1 overflow-x-hidden overflow-y-auto w-full h-full p-8 relative">
-        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/8 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-blue-500/5 blur-[150px] rounded-full pointer-events-none"></div>
         
         <div class="w-full max-w-[1400px] mx-auto animate-fade-in relative z-10">
           <router-view />
@@ -213,6 +214,6 @@ const confirmLogout = () => {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4B5563; 
+  background: #3B82F6; 
 }
 </style>

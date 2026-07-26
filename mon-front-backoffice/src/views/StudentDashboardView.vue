@@ -27,7 +27,7 @@
       </div>
 
       <!-- Featured SAE -->
-      <div v-if="featuredSae" class="bg-[#2A313C] rounded-3xl p-10 relative overflow-hidden mt-8 shadow-xl flex flex-col md:flex-row justify-between items-center group">
+      <div v-if="featuredSae" class="bg-[#2A313C] rounded-3xl p-10 relative overflow-hidden mt-8 shadow-xl shadow-blue-900/10 flex flex-col md:flex-row justify-between items-center group border border-gray-700/50 hover:border-blue-500/30 transition-all">
         <!-- SVG Decor -->
         <svg class="absolute -right-20 -bottom-20 w-[600px] h-[600px] text-[#333b47] pointer-events-none transform group-hover:scale-105 transition-transform duration-700" fill="currentColor" viewBox="0 0 100 100"><path d="M50 0 C22.4 0 0 22.4 0 50 C0 77.6 22.4 100 50 100 C77.6 100 100 77.6 100 50 C100 22.4 77.6 0 50 0 Z"/></svg>
 
@@ -40,7 +40,7 @@
               <span class="text-[18px] text-white">Échéance : {{ new Date(featuredSae.dateEcheance).toLocaleDateString('fr-FR') }}</span>
             </div>
             <div class="w-full h-2.5 bg-gray-600 rounded-full overflow-hidden flex">
-              <div class="h-full bg-blue-500 rounded-full" :style="{ width: featuredProgress + '%' }"></div>
+              <div class="h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full shadow-[0_0_8px_rgba(59,130,246,0.4)]" :style="{ width: featuredProgress + '%' }"></div>
               <div class="h-full bg-white rounded-r-full" style="width: 15%;"></div>
             </div>
           </div>
@@ -48,10 +48,10 @@
 
         <div class="z-10 flex flex-col space-y-4 w-full md:w-[240px] mt-6 md:mt-0 flex-shrink-0">
           <router-link :to="'/student/sae-detail/' + featuredSae.id"
-             class="block w-full py-3 bg-[#01c7a8] hover:bg-[#01b599] text-white font-bold rounded-full text-center transition-colors text-[14px]">
+             class="block w-full py-3 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold rounded-full text-center transition-all text-[14px] shadow-lg shadow-blue-500/20">
             Consulter les consignes
           </router-link>
-          <button @click="openUploadModal(featuredSae)" class="w-full py-3 bg-[#ffb900] hover:bg-[#e5a600] text-gray-900 font-bold rounded-full text-center transition-colors text-[14px]">
+          <button @click="openUploadModal(featuredSae)" class="w-full py-3 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 font-bold rounded-full text-center transition-all text-[14px] border border-blue-500/30 hover:border-blue-400">
             Déposer un document
           </button>
         </div>
@@ -107,7 +107,7 @@
                 <td class="py-5 px-6 text-gray-400 relative -left-8">{{ formatDateDisplay(rendu.dateDepot) }}</td>
                 <td class="py-5 px-6 text-gray-400 relative -left-8">423</td>
                 <td class="py-5 px-8 text-right">
-                  <span class="inline-flex items-center px-[14px] py-[4px] rounded-full text-[12px] font-bold bg-[#01c7a8] text-white tracking-wide">
+                  <span class="inline-flex items-center px-[14px] py-[4px] rounded-full text-[12px] font-bold bg-blue-500 text-white tracking-wide shadow-sm shadow-blue-500/20">
                     Delivered
                   </span>
                 </td>
@@ -243,15 +243,15 @@ const saesOverview = computed(() => {
         const aUnRendu = mesRendus.value.find(r => r.saeId === s.id);
         
         // Colors from mockup
-        let colorBg = 'bg-[#7C5CFC]'; // Purple
+        let colorBg = 'bg-blue-600'; // Primary blue (aligned with Bostocampus)
         let icon = UsersIcon;
         let pStatus = 'Rendue';
         let sKey = 'rendues';
         
-        if (index === 1) { colorBg = 'bg-[#dfaf2c]'; icon = BoxIcon; pStatus = 'A venir'; sKey = 'a-venir'; }
-        else if (index === 2) { colorBg = 'bg-[#21b276]'; icon = ChartIcon; pStatus = 'En correction'; sKey = 'en-correction'; }
-        else if (index === 3) { colorBg = 'bg-[#d8845d]'; icon = RefreshIcon; pStatus = 'En correction'; sKey = 'en-correction'; }
-        else if (!aUnRendu) { colorBg = 'bg-[#dfaf2c]'; icon = BoxIcon; pStatus = 'A venir'; sKey = 'a-venir'; }
+        if (index === 1) { colorBg = 'bg-blue-500'; icon = BoxIcon; pStatus = 'A venir'; sKey = 'a-venir'; }
+        else if (index === 2) { colorBg = 'bg-blue-700'; icon = ChartIcon; pStatus = 'En correction'; sKey = 'en-correction'; }
+        else if (index === 3) { colorBg = 'bg-blue-400'; icon = RefreshIcon; pStatus = 'En correction'; sKey = 'en-correction'; }
+        else if (!aUnRendu) { colorBg = 'bg-blue-500'; icon = BoxIcon; pStatus = 'A venir'; sKey = 'a-venir'; }
 
         return { 
             ...s, 
