@@ -66,3 +66,27 @@ exports.delete = async (req, res) => {
         res.status(500).json({ message: 'Erreur lors de la suppression', error: error.message });
     }
 };
+
+// GET /notes/etudiant/:etudiantId — Récupérer toutes les notes d'un étudiant
+exports.getByStudent = async (req, res) => {
+    try {
+        const etudiantId = parseInt(req.params.etudiantId);
+        
+        // Sécurité : un étudiant ne peut voir que ses propres notes
+        if (req.user.role === 'ROLE_USER' && req.user.id !== etudiantId) {
+            return res.status(403).json({ message: 'Accès interdit' });
+        }
+
+        const notes = await prisma.note.findMany({
+            where: { etudiantId },
+            include: {
+                sae: { select: { id: true, titre: true, semestre: true, anneeUniversitaire: true } },
+                prof: { select: { id: true, nom: true, prenom: true } }
+            },
+            orderBy: { dateNotation: 'desc' }
+        });
+        res.json(notes);
+    } catch (error) {
+        res.status(500).json({ message: 'Erreur serveur', error: error.message });
+    }
+};

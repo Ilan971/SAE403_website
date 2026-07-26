@@ -107,7 +107,16 @@ exports.update = async (req, res) => {
 
 exports.delete = async (req, res) => {
     try {
-        await prisma.sae.delete({ where: { id: parseInt(req.params.id) } });
+        const id = parseInt(req.params.id);
+        
+        // Supprimer les dépendances pour éviter les erreurs de clés étrangères
+        await prisma.document.deleteMany({ where: { saeId: id } });
+        await prisma.annonce.deleteMany({ where: { saeId: id } });
+        await prisma.note.deleteMany({ where: { saeId: id } });
+        
+        // Supprimer la SAE elle-même
+        await prisma.sae.delete({ where: { id } });
+        
         res.json({ message: 'SAE supprimée' });
     } catch (error) {
         res.status(500).json({ message: 'Erreur de suppression', error: error.message });

@@ -144,6 +144,11 @@ const router = createRouter({
           path: 'annonces',
           name: 'studentAnnonceList',
           component: () => import('../views/AnnonceListView.vue'),
+        },
+        {
+          path: 'notes',
+          name: 'studentNotes',
+          component: () => import('../views/StudentNotesView.vue'),
         }
       ]
     }

@@ -14,4 +14,7 @@ router.post('/', noteController.upsert);
 // Supprimer une note
 router.delete('/:id', noteController.delete);
 
+// Récupérer les notes d'un étudiant
+router.get('/etudiant/:etudiantId', noteController.getByStudent);
+
 module.exports = router;
