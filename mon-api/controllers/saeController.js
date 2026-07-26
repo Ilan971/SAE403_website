@@ -70,10 +70,14 @@ exports.getOne = async (req, res) => {
 
 exports.create = async (req, res) => {
     try {
-        const { titre, description, semestre, anneeUniversitaire, dateEcheance } = req.body;
-        const sae = await prisma.sae.create({
-            data: { titre, description, semestre: parseInt(semestre), anneeUniversitaire, dateEcheance: new Date(dateEcheance) }
-        });
+        const { titre, description, semestre, anneeUniversitaire, dateEcheance, userIds } = req.body;
+        const data = { titre, description, semestre: parseInt(semestre), anneeUniversitaire, dateEcheance: new Date(dateEcheance) };
+        
+        if (userIds && Array.isArray(userIds)) {
+            data.users = { connect: userIds.map(id => ({ id: parseInt(id) })) };
+        }
+
+        const sae = await prisma.sae.create({ data });
         res.status(201).json(sae);
     } catch (error) {
         res.status(400).json({ message: 'Erreur de création', error: error.message });
@@ -82,10 +86,14 @@ exports.create = async (req, res) => {
 
 exports.update = async (req, res) => {
     try {
-        const { titre, description, semestre, anneeUniversitaire, dateEcheance } = req.body;
+        const { titre, description, semestre, anneeUniversitaire, dateEcheance, userIds } = req.body;
         const data = { titre, description, anneeUniversitaire };
         if (semestre) data.semestre = parseInt(semestre);
         if (dateEcheance) data.dateEcheance = new Date(dateEcheance);
+        
+        if (userIds && Array.isArray(userIds)) {
+            data.users = { set: userIds.map(id => ({ id: parseInt(id) })) };
+        }
 
         const sae = await prisma.sae.update({
             where: { id: parseInt(req.params.id) },

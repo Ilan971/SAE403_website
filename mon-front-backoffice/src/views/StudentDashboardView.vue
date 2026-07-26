@@ -33,7 +33,7 @@
 
         <div class="z-10 w-full md:w-2/3 mb-6 md:mb-0">
           <h3 class="text-4xl font-semibold text-white mb-2">{{ featuredSae.titre }}</h3>
-          <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-16">SEMESTRE {{ featuredSae.semestre }} ACCOUNT</p>
+          <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-16">COMPTE SEMESTRE {{ featuredSae.semestre }}</p>
           
           <div class="w-full max-w-lg">
             <div class="flex items-center mb-4">
@@ -86,11 +86,11 @@
           <table class="w-full text-left border-collapse min-w-[800px]">
             <thead class="bg-[#2E3541]">
               <tr class="text-gray-300 text-[12px] font-bold tracking-wider">
-                <th scope="col" class="py-4 px-8">Product Name</th>
+                <th scope="col" class="py-4 px-8">Nom du projet</th>
                 <th scope="col" class="py-4 px-6 relative -left-8">Matière</th>
                 <th scope="col" class="py-4 px-6 relative -left-8">Date</th>
                 <th scope="col" class="py-4 px-6 relative -left-8">Piece</th>
-                <th scope="col" class="py-4 px-8 text-right">Status</th>
+                <th scope="col" class="py-4 px-8 text-right">Statut</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-700/50 text-[13px] bg-[#242931]">
@@ -108,7 +108,7 @@
                 <td class="py-5 px-6 text-gray-400 relative -left-8">423</td>
                 <td class="py-5 px-8 text-right">
                   <span class="inline-flex items-center px-[14px] py-[4px] rounded-full text-[12px] font-bold bg-blue-500 text-white tracking-wide shadow-sm shadow-blue-500/20">
-                    Delivered
+                    Remis
                   </span>
                 </td>
               </tr>
