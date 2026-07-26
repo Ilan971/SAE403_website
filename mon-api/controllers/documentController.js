@@ -79,7 +79,22 @@ exports.update = async (req, res) => {
 
 exports.delete = async (req, res) => {
     try {
-        await prisma.document.delete({ where: { id: parseInt(req.params.id) } });
+        const docId = parseInt(req.params.id);
+        const document = await prisma.document.findUnique({ where: { id: docId } });
+        
+        if (!document) {
+            return res.status(404).json({ message: 'Document non trouvé' });
+        }
+
+        // Autoriser la suppression si l'utilisateur est admin OU propriétaire du document
+        const isOwner = document.userId === req.user.id;
+        const isAdmin = req.user.role === 'ROLE_ADMIN';
+
+        if (!isOwner && !isAdmin) {
+            return res.status(403).json({ message: 'Vous n\'êtes pas autorisé à supprimer ce document.' });
+        }
+
+        await prisma.document.delete({ where: { id: docId } });
         res.json({ message: 'Document supprimé' });
     } catch (error) {
         res.status(500).json({ message: 'Erreur de suppression', error: error.message });

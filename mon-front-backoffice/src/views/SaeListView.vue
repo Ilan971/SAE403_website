@@ -240,6 +240,57 @@
                       </ul>
                     </div>
                   </div>
+
+                  <!-- Documents à joindre -->
+                  <div>
+                    <label class="block text-sm font-bold text-gray-300 mb-2">Documents à joindre</label>
+                    <div class="border border-gray-700 rounded-xl overflow-hidden bg-[#1E232B]">
+                      <!-- Liste des documents ajoutés -->
+                      <ul v-if="pendingDocuments.length > 0" class="divide-y divide-gray-700/50">
+                        <li v-for="(doc, index) in pendingDocuments" :key="index" class="px-4 py-3 flex items-center justify-between hover:bg-[#2A313C]/50 transition-colors">
+                          <div class="flex items-center gap-3 min-w-0">
+                            <div class="flex-shrink-0 h-9 w-9 rounded-xl flex items-center justify-center border" :class="doc.type === 'consigne' ? 'bg-purple-500/10 text-purple-400 border-purple-500/20' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'">
+                              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                              </svg>
+                            </div>
+                            <div class="min-w-0">
+                              <p class="text-sm font-bold text-gray-200 truncate">{{ doc.nom }}</p>
+                              <p class="text-[11px] text-gray-500">{{ doc.fichier.name }} · <span class="uppercase font-bold" :class="doc.type === 'consigne' ? 'text-purple-400' : 'text-emerald-400'">{{ doc.type }}</span></p>
+                            </div>
+                          </div>
+                          <button type="button" @click="removePendingDocument(index)" class="flex-shrink-0 text-gray-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-red-500/10 transition-colors">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                          </button>
+                        </li>
+                      </ul>
+                      <div v-else class="px-4 py-6 text-center">
+                        <p class="text-xs text-gray-500">Aucun document ajouté pour l'instant.</p>
+                      </div>
+                      <!-- Formulaire d'ajout rapide -->
+                      <div class="px-4 py-3 bg-[#2A313C]/50 border-t border-gray-700 space-y-3">
+                        <div class="flex gap-2">
+                          <input type="text" v-model="newDocName" class="flex-1 bg-[#1E232B] rounded-lg border border-gray-700 text-white text-xs placeholder-gray-500 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors" placeholder="Nom du document">
+                          <select v-model="newDocType" class="bg-[#1E232B] rounded-lg border border-gray-700 text-white text-xs px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors appearance-none">
+                            <option value="consigne">Consigne</option>
+                            <option value="ressource">Ressource</option>
+                          </select>
+                        </div>
+                        <div class="flex gap-2">
+                          <label class="flex-1 flex items-center justify-center gap-2 bg-[#1E232B] border border-dashed border-gray-600 rounded-lg px-3 py-2 cursor-pointer hover:bg-white/5 hover:border-gray-500 transition-all">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+                            <span class="text-xs text-gray-400 truncate max-w-[150px]">{{ newDocFile ? newDocFile.name : 'Choisir un fichier' }}</span>
+                            <input type="file" class="hidden" @change="handleNewDocFile">
+                          </label>
+                          <button type="button" @click="addPendingDocument" :disabled="!newDocFile" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-500 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg shadow-blue-600/10">
+                            <svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                            Ajouter
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                   
                   <!-- Feedback d'erreur d'enregistrement -->
                   <div v-if="formError" class="text-sm font-medium text-red-400 bg-red-900/20 border border-red-500/30 p-4 rounded-xl mt-4 flex items-center">
@@ -304,6 +355,39 @@ const formData = ref({
   anneeUniversitaire: '2025-2026',
   dateEcheance: ''
 });
+
+// --- Gestion des documents en attente ---
+const pendingDocuments = ref([]);
+const newDocName = ref('');
+const newDocType = ref('consigne');
+const newDocFile = ref(null);
+
+const handleNewDocFile = (event) => {
+  const file = event.target.files[0];
+  if (file) {
+    newDocFile.value = file;
+    if (!newDocName.value) {
+      newDocName.value = file.name.split('.').slice(0, -1).join('.');
+    }
+  }
+};
+
+const addPendingDocument = () => {
+  if (!newDocFile.value) return;
+  pendingDocuments.value.push({
+    nom: newDocName.value || newDocFile.value.name.split('.').slice(0, -1).join('.'),
+    fichier: newDocFile.value,
+    type: newDocType.value
+  });
+  // Reset
+  newDocName.value = '';
+  newDocFile.value = null;
+  newDocType.value = 'consigne';
+};
+
+const removePendingDocument = (index) => {
+  pendingDocuments.value.splice(index, 1);
+};
 
 // --- Gestion des membres ---
 const allUsers = ref([]);
@@ -384,6 +468,10 @@ const openCreateModal = async () => {
   editingId.value = null;
   formError.value = '';
   selectedUserIds.value = [];
+  pendingDocuments.value = [];
+  newDocName.value = '';
+  newDocFile.value = null;
+  newDocType.value = 'consigne';
   // Reset fields
   formData.value = { 
     titre: '', 
@@ -401,6 +489,10 @@ const openEditModal = async (sae) => {
   isEditing.value = true;
   editingId.value = sae.id;
   formError.value = '';
+  pendingDocuments.value = [];
+  newDocName.value = '';
+  newDocFile.value = null;
+  newDocType.value = 'consigne';
   
   let formattedDate = '';
   if (sae.dateEcheance) {
@@ -438,12 +530,35 @@ const submitForm = async () => {
       userIds: selectedUserIds.value
     };
     
+    let saeId;
     if (isEditing.value) {
       await api.put(`/sae/${editingId.value}`, payload);
+      saeId = editingId.value;
       toast.success('SAE modifiée avec succès.');
     } else {
-      await api.post('/sae', payload);
+      const response = await api.post('/sae', payload);
+      saeId = response.data.id;
       toast.success('SAE créée avec succès.');
+    }
+    
+    // Upload des documents en attente
+    if (pendingDocuments.value.length > 0 && saeId) {
+      for (const doc of pendingDocuments.value) {
+        const fd = new FormData();
+        fd.append('nom', doc.nom);
+        fd.append('type', doc.type);
+        fd.append('fichier', doc.fichier);
+        fd.append('saeId', saeId);
+        try {
+          await api.post('/documents', fd);
+        } catch (docError) {
+          console.error('Erreur upload document:', doc.nom, docError);
+          toast.error(`Erreur lors de l'ajout du document "${doc.nom}"`);
+        }
+      }
+      if (pendingDocuments.value.length > 0) {
+        toast.success(`${pendingDocuments.value.length} document(s) ajouté(s).`);
+      }
     }
     
     closeModal();

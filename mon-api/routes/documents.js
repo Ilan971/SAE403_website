@@ -12,6 +12,6 @@ router.get('/:id', documentController.getOne);
 
 router.post('/', upload.single('fichier'), documentController.create);
 router.put('/:id', isAdmin, upload.single('fichier'), documentController.update);
-router.delete('/:id', isAdmin, documentController.delete);
+router.delete('/:id', documentController.delete);
 
 module.exports = router;
