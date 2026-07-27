@@ -2,25 +2,45 @@
   <div class="min-h-screen bg-white text-gray-900 font-sans overflow-x-hidden">
     <!-- Navigation Bar -->
     <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-2xl border-b border-gray-200">
-      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
-            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30 shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
             </svg>
           </div>
-          <span class="text-lg font-extrabold tracking-wide text-gray-900">Bosto<span class="text-blue-600">campus</span></span>
+          <span class="text-base sm:text-lg font-extrabold tracking-wide text-gray-900 truncate">Bosto<span class="text-blue-600">campus</span></span>
         </div>
         <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
           <a href="#projets" class="hover:text-gray-900 transition-colors">Projets SAE</a>
           <a href="#formation" class="hover:text-gray-900 transition-colors">Formation MMI</a>
           <a href="#campus" class="hover:text-gray-900 transition-colors">Le Campus</a>
         </div>
-        <div class="flex items-center gap-4">
-          <router-link to="/login" class="px-7 py-3 text-[15px] font-extrabold text-blue-600 border border-blue-500/40 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 hover:border-blue-500 hover:-translate-y-0.5 rounded-xl transition-all">
+        <!-- Desktop buttons -->
+        <div class="hidden sm:flex items-center gap-3 md:gap-4">
+          <router-link to="/login" class="px-5 md:px-7 py-2.5 md:py-3 text-sm md:text-[15px] font-extrabold text-blue-600 border border-blue-500/40 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 hover:border-blue-500 hover:-translate-y-0.5 rounded-xl transition-all whitespace-nowrap">
             Connexion
           </router-link>
-          <router-link to="/register" class="px-7 py-3 text-[15px] font-extrabold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 rounded-xl shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 transition-all">
+          <router-link to="/register" class="px-5 md:px-7 py-2.5 md:py-3 text-sm md:text-[15px] font-extrabold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 rounded-xl shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+            S'inscrire
+          </router-link>
+        </div>
+        <!-- Mobile hamburger button -->
+        <button @click="mobileMenuOpen = !mobileMenuOpen" class="sm:hidden flex items-center justify-center w-10 h-10 rounded-xl text-gray-600 hover:bg-gray-100 transition-colors focus:outline-none" aria-label="Menu">
+          <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg v-else class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <!-- Mobile menu panel -->
+      <div v-show="mobileMenuOpen" class="sm:hidden bg-white/95 backdrop-blur-xl border-t border-gray-200 px-4 pb-5 pt-3 space-y-3 animate-slide-down">
+        <a href="#projets" @click="mobileMenuOpen = false" class="block px-4 py-3 text-sm font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors">Projets SAE</a>
+        <a href="#formation" @click="mobileMenuOpen = false" class="block px-4 py-3 text-sm font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors">Formation MMI</a>
+        <a href="#campus" @click="mobileMenuOpen = false" class="block px-4 py-3 text-sm font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors">Le Campus</a>
+        <div class="border-t border-gray-200 pt-3 flex flex-col gap-2">
+          <router-link to="/login" @click="mobileMenuOpen = false" class="block text-center px-5 py-3 text-sm font-extrabold text-blue-600 border border-blue-500/40 bg-blue-50 hover:bg-blue-100 rounded-xl transition-all">
+            Connexion
+          </router-link>
+          <router-link to="/register" @click="mobileMenuOpen = false" class="block text-center px-5 py-3 text-sm font-extrabold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 rounded-xl shadow-lg shadow-blue-500/30 transition-all">
             S'inscrire
           </router-link>
         </div>
@@ -228,6 +248,7 @@ import axios from 'axios';
 
 const saes = ref([]);
 const isLoading = ref(true);
+const mobileMenuOpen = ref(false);
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -284,6 +305,13 @@ onMounted(async () => {
 <style scoped>
 html {
   scroll-behavior: smooth;
+}
+.animate-slide-down {
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .line-clamp-2 {
   display: -webkit-box;
