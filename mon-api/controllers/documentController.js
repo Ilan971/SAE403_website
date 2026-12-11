@@ -30,6 +30,9 @@ exports.create = async (req, res) => {
         if (!['consigne', 'ressource', 'rendu'].includes(type)) {
             return res.status(400).json({ message: 'Type de document invalide' });
         }
+        if (req.user.role === 'ROLE_USER' && type !== 'rendu') {
+            return res.status(403).json({ message: 'Seuls les enseignants et administrateurs peuvent ajouter des consignes ou ressources.' });
+        }
         
         let cheminFichier = req.body.cheminFichier;
         if (req.file) {
@@ -86,11 +89,11 @@ exports.delete = async (req, res) => {
             return res.status(404).json({ message: 'Document non trouvé' });
         }
 
-        // Autoriser la suppression si l'utilisateur est admin OU propriétaire du document
+        // Autoriser la suppression si l'utilisateur est admin, enseignant OU propriétaire du document
         const isOwner = document.userId === req.user.id;
-        const isAdmin = req.user.role === 'ROLE_ADMIN';
+        const isStaff = req.user.role === 'ROLE_ADMIN' || req.user.role === 'ROLE_PROF';
 
-        if (!isOwner && !isAdmin) {
+        if (!isOwner && !isStaff) {
             return res.status(403).json({ message: 'Vous n\'êtes pas autorisé à supprimer ce document.' });
         }
 

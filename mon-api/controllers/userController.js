@@ -58,10 +58,26 @@ exports.update = async (req, res) => {
 
 exports.delete = async (req, res) => {
     try {
-        await prisma.user.delete({ where: { id: parseInt(req.params.id) } });
+        const targetId = parseInt(req.params.id);
+
+        if (req.user && req.user.id === targetId) {
+            return res.status(400).json({ message: 'Vous ne pouvez pas supprimer votre propre compte.' });
+        }
+
+        // Nettoyer les dépendances liées avant suppression
+        await prisma.document.deleteMany({ where: { userId: targetId } });
+        await prisma.annonce.deleteMany({ where: { userId: targetId } });
+        await prisma.note.deleteMany({
+            where: {
+                OR: [{ etudiantId: targetId }, { profId: targetId }]
+            }
+        });
+
+        await prisma.user.delete({ where: { id: targetId } });
         res.json({ message: 'Utilisateur supprimé avec succès' });
     } catch (error) {
-        res.status(500).json({ message: 'Erreur lors de la suppression' });
+        console.error('Erreur suppression utilisateur:', error);
+        res.status(500).json({ message: 'Erreur lors de la suppression', error: error.message });
     }
 };
 

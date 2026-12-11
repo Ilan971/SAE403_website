@@ -4,7 +4,7 @@ exports.getAll = async (req, res) => {
     try {
         const saes = await prisma.sae.findMany({
             include: { 
-                users: { select: { id: true, role: true } },
+                users: { select: { id: true, nom: true, prenom: true, role: true } },
                 documents: true 
             }
         });
@@ -37,11 +37,24 @@ exports.togglePublish = async (req, res) => {
 
         const sae = await prisma.sae.findUnique({
             where: { id: saeId },
-            include: { users: true }
+            include: {
+                users: { select: { id: true } },
+                documents: { where: { type: 'rendu', userId }, select: { id: true } }
+            }
         });
 
         if (!sae) {
             return res.status(404).json({ message: 'SAE non trouvée' });
+        }
+
+        const isStaff = userRole === 'ROLE_ADMIN' || userRole === 'ROLE_PROF';
+        const isAssigned = sae.users.some(u => u.id === userId);
+        const hasSubmission = sae.documents.length > 0;
+
+        if (!isStaff && !isAssigned && !hasSubmission) {
+            return res.status(403).json({
+                message: 'Vous devez être assigné à cette SAE ou y avoir déposé un rendu pour modifier sa visibilité.'
+            });
         }
 
         const updatedSae = await prisma.sae.update({
@@ -59,7 +72,7 @@ exports.getOne = async (req, res) => {
     try {
         const sae = await prisma.sae.findUnique({
             where: { id: parseInt(req.params.id) },
-            include: { documents: true, annonces: true, users: { select: { id: true, nom: true, prenom: true, role: true } } }
+            include: { documents: true, annonces: true, users: { select: { id: true, nom: true, prenom: true, email: true, role: true } } }
         });
         if (!sae) return res.status(404).json({ message: 'SAE non trouvée' });
         res.json(sae);

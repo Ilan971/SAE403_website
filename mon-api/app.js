@@ -39,7 +39,7 @@ app.use(cors({
     // Sinon on bloque
     return callback(new Error('Bloqué par CORS'), false);
   },
-  methods: 'GET,POST,PUT,DELETE',
+  methods: 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
   allowedHeaders: 'Content-Type,Authorization'
 }));
 app.use(express.static(path.join(__dirname, 'public')));
