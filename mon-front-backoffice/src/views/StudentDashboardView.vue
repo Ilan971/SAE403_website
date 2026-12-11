@@ -1,167 +1,219 @@
 <template>
-  <div class="space-y-6 relative max-w-7xl mx-auto">
-    <div class="mb-8">
-      <h2 class="text-[32px] font-bold text-white tracking-wide">Tableau de bord</h2>
+  <div class="space-y-8 relative max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="pb-6 border-b-[1.5px] border-[#141414]">
+      <span class="neo-badge bg-[#FFE5DC] text-[#9B2226] mb-2">ESPACE ÉTUDIANT</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#141414] tracking-tight">Tableau de bord</h2>
+      <p class="mt-1.5 text-sm text-[#524E46] font-medium">
+        Suivez vos projets SAE en cours, vos échéances et l'historique de vos rendus.
+      </p>
     </div>
-    
-    <div v-if="isLoading" class="absolute inset-0 z-10 flex py-20 justify-center">
-       <span class="text-blue-400 font-bold tracking-widest animate-pulse">CHARGEMENT DES DONNÉES...</span>
+
+    <!-- Chargement -->
+    <div v-if="isLoading" class="space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div v-for="i in 4" :key="i" class="neo-card-flat h-[140px] bg-[#EFEAD9] animate-pulse"></div>
+      </div>
+      <div class="neo-card-flat h-[220px] bg-[#EFEAD9] animate-pulse"></div>
     </div>
 
     <template v-else>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <router-link v-for="(sae, index) in saesOverview" :key="sae.id" 
-             :to="'/student/sae/' + sae.statusKey"
-             class="bg-[#242931] rounded-2xl p-6 flex flex-col relative overflow-hidden group hover:bg-[#2A2F3B] hover:shadow-lg transition-all cursor-pointer h-[150px] shadow-sm transform hover:-translate-y-1">
-          <div class="flex justify-between items-start w-full">
-            <span class="text-[13px] font-bold text-gray-500 mt-1">{{ new Date(sae.dateEcheance).toLocaleDateString('fr-FR') }}</span>
-            <div :class="sae.iconBg" class="w-[46px] h-[46px] rounded-full flex items-center justify-center transition-transform group-hover:scale-110">
-              <component :is="sae.icon" class="w-[22px] h-[22px] text-white" />
+      <!-- Overview Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <router-link
+          v-for="sae in saesOverview"
+          :key="sae.id"
+          :to="'/student/sae/' + sae.statusKey"
+          class="neo-card-sm neo-interactive p-5 flex flex-col justify-between min-h-[144px] no-underline"
+        >
+          <div class="flex justify-between items-start gap-3">
+            <span class="font-mono text-xs font-semibold text-[#524E46] tabular-nums">
+              {{ new Date(sae.dateEcheance).toLocaleDateString('fr-FR') }}
+            </span>
+            <div
+              :class="sae.iconBg"
+              class="w-10 h-10 rounded-lg border-[1.5px] border-[#141414] flex items-center justify-center shadow-[2px_2px_0px_#141414] shrink-0"
+            >
+              <component :is="sae.icon" class="w-5 h-5" />
             </div>
           </div>
-          <div class="mt-auto items-center flex flex-col mb-1">
-            <h3 class="text-[28px] font-bold text-white truncate max-w-full text-center tracking-tight" :title="sae.titre">{{ sae.shortTitre || sae.titre }}</h3>
-            <p class="text-white font-bold text-[16px] text-center w-full mt-1">{{ sae.statusText }}</p>
+          <div class="mt-4">
+            <h3 class="font-display text-xl font-extrabold text-[#141414] truncate" :title="sae.titre">
+              {{ sae.shortTitre || sae.titre }}
+            </h3>
+            <span class="inline-block mt-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-[#141414]" :class="sae.badgeClass">
+              {{ sae.statusText }}
+            </span>
           </div>
         </router-link>
       </div>
 
-      <!-- Featured SAE -->
-      <div v-if="featuredSae" class="bg-[#2A313C] rounded-3xl p-10 relative overflow-hidden mt-8 shadow-xl shadow-blue-900/10 flex flex-col md:flex-row justify-between items-center group border border-gray-700/50 hover:border-blue-500/30 transition-all">
-        <!-- SVG Decor -->
-        <svg class="absolute -right-20 -bottom-20 w-[600px] h-[600px] text-[#333b47] pointer-events-none transform group-hover:scale-105 transition-transform duration-700" fill="currentColor" viewBox="0 0 100 100"><path d="M50 0 C22.4 0 0 22.4 0 50 C0 77.6 22.4 100 50 100 C77.6 100 100 77.6 100 50 C100 22.4 77.6 0 50 0 Z"/></svg>
+      <!-- Featured SAE Spotlight -->
+      <div
+        v-if="featuredSae"
+        class="neo-card bg-white text-[#141414] p-7 sm:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8"
+      >
+        <div class="flex-1 space-y-5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="neo-badge bg-[#F4C430] text-[#141414]">
+              PROJET PRIORITAIRE
+            </span>
+            <span class="font-mono text-xs font-semibold text-[#524E46] uppercase">
+              Semestre {{ featuredSae.semestre }}
+            </span>
+          </div>
 
-        <div class="z-10 w-full md:w-2/3 mb-6 md:mb-0">
-          <h3 class="text-4xl font-semibold text-white mb-2">{{ featuredSae.titre }}</h3>
-          <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-16">COMPTE SEMESTRE {{ featuredSae.semestre }}</p>
-          
-          <div class="w-full max-w-lg">
-            <div class="flex items-center mb-4">
-              <span class="text-[18px] text-white">Échéance : {{ new Date(featuredSae.dateEcheance).toLocaleDateString('fr-FR') }}</span>
+          <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-[#141414] leading-tight">
+            {{ featuredSae.titre }}
+          </h3>
+
+          <div class="w-full max-w-lg space-y-2.5 pt-2">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-[#524E46] font-semibold">
+                Échéance : {{ new Date(featuredSae.dateEcheance).toLocaleDateString('fr-FR') }} · {{ featuredProgressLabel }}
+              </span>
+              <span class="text-[#141414] font-bold tabular-nums">{{ featuredProgress }}%</span>
             </div>
-            <div class="w-full h-2.5 bg-gray-600 rounded-full overflow-hidden flex">
-              <div class="h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full shadow-[0_0_8px_rgba(59,130,246,0.4)]" :style="{ width: featuredProgress + '%' }"></div>
-              <div class="h-full bg-white rounded-r-full" style="width: 15%;"></div>
+            <div class="w-full h-3.5 bg-[#F6F3EA] rounded-md overflow-hidden border-[1.5px] border-[#141414]">
+              <div
+                class="h-full bg-[#F4C430] transition-all duration-500"
+                :class="featuredProgress > 0 && featuredProgress < 100 ? 'border-r-[1.5px] border-[#141414]' : ''"
+                :style="{ width: featuredProgress + '%' }"
+              ></div>
             </div>
           </div>
         </div>
 
-        <div class="z-10 flex flex-col space-y-4 w-full md:w-[240px] mt-6 md:mt-0 flex-shrink-0">
-          <router-link :to="'/student/sae-detail/' + featuredSae.id"
-             class="block w-full py-3 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold rounded-full text-center transition-all text-[14px] shadow-lg shadow-blue-500/20">
+        <div class="flex flex-col gap-3 w-full md:w-[230px] shrink-0">
+          <router-link
+            :to="'/student/sae-detail/' + featuredSae.id"
+            class="neo-btn neo-btn-primary w-full py-3 text-sm no-underline"
+          >
             Consulter les consignes
           </router-link>
-          <button @click="openUploadModal(featuredSae)" class="w-full py-3 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 font-bold rounded-full text-center transition-all text-[14px] border border-blue-500/30 hover:border-blue-400">
+          <button
+            @click="openUploadModal(featuredSae)"
+            class="neo-btn neo-btn-ghost w-full py-3 text-sm"
+          >
             Déposer un document
           </button>
         </div>
       </div>
 
       <!-- Détails des rendus (Tableau) -->
-      <div class="bg-[#242931] rounded-2xl overflow-hidden mt-8">
-        <div class="px-8 py-5 flex justify-between items-center bg-[#242931]">
-           <h3 class="text-[20px] font-bold text-white tracking-wide">Détails des rendus</h3>
-           <div class="relative">
-              <select v-model="filterMonth" class="bg-gray-800/80 border border-gray-700 pl-4 pr-10 py-1.5 rounded-lg text-sm text-gray-300 cursor-pointer hover:bg-gray-700/80 focus:ring-1 focus:ring-blue-500 outline-none transition-colors appearance-none">
-                 <option value="">Tous les mois</option>
-                 <option value="1">Janvier</option>
-                 <option value="2">Février</option>
-                 <option value="3">Mars</option>
-                 <option value="4">Avril</option>
-                 <option value="5">Mai</option>
-                 <option value="6">Juin</option>
-                 <option value="7">Juillet</option>
-                 <option value="8">Août</option>
-                 <option value="9">Septembre</option>
-                 <option value="10">Octobre</option>
-                 <option value="11">Novembre</option>
-                 <option value="12">Décembre</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-300">
-                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-              </div>
-           </div>
+      <section class="neo-card-flat overflow-hidden bg-white">
+        <div class="px-6 py-4 bg-[#EFEAD9] border-b-[1.5px] border-[#141414] flex flex-wrap justify-between items-center gap-3">
+          <h3 class="font-display text-lg font-bold text-[#141414]">Détails des rendus</h3>
+          <select v-model="filterMonth" class="neo-input px-3.5 py-1.5 text-xs font-semibold cursor-pointer">
+            <option value="">Tous les mois</option>
+            <option value="1">Janvier</option>
+            <option value="2">Février</option>
+            <option value="3">Mars</option>
+            <option value="4">Avril</option>
+            <option value="5">Mai</option>
+            <option value="6">Juin</option>
+            <option value="7">Juillet</option>
+            <option value="8">Août</option>
+            <option value="9">Septembre</option>
+            <option value="10">Octobre</option>
+            <option value="11">Novembre</option>
+            <option value="12">Décembre</option>
+          </select>
         </div>
+
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[800px]">
-            <thead class="bg-[#2E3541]">
-              <tr class="text-gray-300 text-[12px] font-bold tracking-wider">
-                <th scope="col" class="py-4 px-8">Nom du projet</th>
-                <th scope="col" class="py-4 px-6 relative -left-8">Matière</th>
-                <th scope="col" class="py-4 px-6 relative -left-8">Date</th>
-                <th scope="col" class="py-4 px-6 relative -left-8">Piece</th>
-                <th scope="col" class="py-4 px-8 text-right">Statut</th>
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-[#F6F3EA] border-b-[1.5px] border-[#141414] text-[#524E46] font-mono text-[11px] font-semibold uppercase tracking-wider">
+                <th scope="col" class="py-3.5 px-6">Nom du projet</th>
+                <th scope="col" class="py-3.5 px-6">Matière</th>
+                <th scope="col" class="py-3.5 px-6">Date</th>
+                <th scope="col" class="py-3.5 px-6">Fichier</th>
+                <th scope="col" class="py-3.5 px-6 text-right">Statut</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-700/50 text-[13px] bg-[#242931]">
-              <tr v-for="rendu in filteredRendus" :key="rendu.id" class="hover:bg-[#2A2F3B] transition-colors">
-                <td class="py-5 px-8 font-medium text-gray-300">
-                  <div class="flex items-center space-x-4">
-                    <div class="w-9 h-9 rounded-full bg-orange-200/20 border-2 border-orange-200/40 flex items-center justify-center shrink-0 overflow-hidden">
-                       <img src="https://ui-avatars.com/api/?name=SAE&color=F97316&background=FFEDD5" alt="SAE icon" class="w-full h-full object-cover">
+            <tbody class="divide-y divide-[#DCD5C4] text-sm">
+              <tr v-for="rendu in filteredRendus" :key="rendu.id" class="hover:bg-[#FFFDF7] transition-colors">
+                <td class="py-4 px-6 font-bold text-[#141414]">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-md bg-[#FFF5CF] border border-[#141414] flex items-center justify-center font-mono text-[11px] font-bold text-[#141414] shrink-0">
+                      SAE
                     </div>
                     <span>{{ shortName(rendu.sae?.titre) || 'SAE Inconnue' }}</span>
                   </div>
                 </td>
-                <td class="py-5 px-6 text-gray-400 relative -left-8">{{ extractMatiere(rendu.sae?.titre) }}</td>
-                <td class="py-5 px-6 text-gray-400 relative -left-8">{{ formatDateDisplay(rendu.dateDepot) }}</td>
-                <td class="py-5 px-6 text-gray-400 relative -left-8">423</td>
-                <td class="py-5 px-8 text-right">
-                  <span class="inline-flex items-center px-[14px] py-[4px] rounded-full text-[12px] font-bold bg-blue-500 text-white tracking-wide shadow-sm shadow-blue-500/20">
-                    Remis
+                <td class="py-4 px-6 text-[#524E46] font-medium">{{ extractMatiere(rendu.sae?.titre) }}</td>
+                <td class="py-4 px-6 font-mono text-xs text-[#524E46] tabular-nums">{{ formatDateDisplay(rendu.dateDepot) }}</td>
+                <td class="py-4 px-6 font-mono text-xs text-[#524E46]">{{ rendu.nom || '—' }}</td>
+                <td class="py-4 px-6 text-right">
+                  <span class="neo-badge bg-[#D8F3DC] text-[#1B4332]">
+                    Remis ✓
                   </span>
                 </td>
               </tr>
               <tr v-if="filteredRendus.length === 0">
-                <td colspan="5" class="px-8 py-10 text-center text-gray-500 text-sm">
+                <td colspan="5" class="px-6 py-12 text-center text-[#524E46] text-sm font-medium">
                   Aucun rendu soumis pour cette période.
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </template>
 
-    <!-- Modal d'Upload simplifié -->
-    <div v-if="showModal" class="relative z-[100]" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-      <div class="fixed inset-0 bg-[#0F131A]/80 backdrop-blur-sm transition-opacity"></div>
-      <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
-         <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-            <div class="relative transform overflow-hidden rounded-2xl bg-[#242931] border border-gray-700/60 shadow-2xl text-left transition-all sm:my-8 sm:w-full sm:max-w-md">
-               <div class="bg-[#2A313C]/50 px-6 py-5 border-b border-gray-700/50 flex justify-between items-center">
-                  <h3 class="text-lg font-bold text-white">Déposer un document</h3>
-                  <button @click="closeModal" class="text-gray-400 hover:text-white bg-[#1C2128] hover:bg-gray-700/50 rounded-lg p-1.5 transition-colors focus:outline-none">
-                     <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+    <!-- Modal d'Upload -->
+    <Teleport to="body">
+      <div v-if="showModal" class="relative z-[100]" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-[#141414]/50 transition-opacity"></div>
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+          <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            <div class="neo-card overflow-hidden text-left sm:my-8 sm:w-full sm:max-w-md bg-white">
+              <div class="bg-[#EFEAD9] px-6 py-4 border-b-[1.5px] border-[#141414] flex justify-between items-center">
+                <h3 class="font-display text-lg font-bold text-[#141414]">Déposer un document</h3>
+                <button @click="closeModal" class="w-8 h-8 rounded-lg border-[1.5px] border-[#141414] bg-white hover:bg-[#F6F3EA] flex items-center justify-center text-[#141414] cursor-pointer">
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </button>
+              </div>
+              <form @submit.prevent="submitUpload">
+                <div class="p-6 space-y-4">
+                  <div>
+                    <label class="block font-mono text-xs font-semibold uppercase tracking-wider text-[#141414] mb-1.5">SAE sélectionnée</label>
+                    <input type="text" disabled :value="selectedSae?.titre" class="neo-input block w-full bg-[#EFEAD9] text-[#524E46] px-3.5 py-2.5 text-sm font-semibold cursor-not-allowed" />
+                  </div>
+                  <div>
+                    <label class="block font-mono text-xs font-semibold uppercase tracking-wider text-[#141414] mb-1.5">Nom de votre dépôt</label>
+                    <input type="text" required v-model="uploadData.nom" placeholder="Ex: Rendu_Final_John_Doe" class="neo-input block w-full px-3.5 py-2.5 text-sm font-medium" />
+                  </div>
+                  <div>
+                    <label class="block font-mono text-xs font-semibold uppercase tracking-wider text-[#141414] mb-1.5">Fichier à téléverser</label>
+                    <input
+                      type="file"
+                      required
+                      @change="handleFileChange"
+                      class="block w-full text-xs text-[#524E46] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-[1.5px] file:border-[#141414] file:text-xs file:font-bold file:bg-[#FFF5CF] file:text-[#141414] hover:file:bg-[#F4C430] file:cursor-pointer"
+                    />
+                  </div>
+                  <div v-if="formError" class="text-sm font-semibold text-[#9B2226] bg-[#FFE5DC] border-[1.5px] border-[#141414] p-3 rounded-lg">
+                    {{ formError }}
+                  </div>
+                </div>
+                <div class="bg-[#EFEAD9] px-6 py-4 border-t-[1.5px] border-[#141414] flex flex-row-reverse gap-3">
+                  <button type="submit" :disabled="isUploading" class="neo-btn neo-btn-primary px-5 py-2.5 text-sm">
+                    {{ isUploading ? 'Envoi...' : 'Confirmer le dépôt' }}
                   </button>
-               </div>
-               <form @submit.prevent="submitUpload">
-                  <div class="p-6 space-y-4">
-                     <div>
-                        <label class="block text-sm font-bold text-gray-300 mb-2">SAE sélectionnée</label>
-                        <input type="text" disabled :value="selectedSae?.titre" class="block w-full rounded-xl bg-[#1E232B] border border-gray-700 text-gray-400 px-4 py-3 opacity-75 cursor-not-allowed">
-                     </div>
-                     <div>
-                        <label class="block text-sm font-bold text-gray-300 mb-2">Nom de votre dépôt</label>
-                        <input type="text" required v-model="uploadData.nom" placeholder="Ex: Rendu_Final_John_Doe" class="block w-full rounded-xl bg-[#1E232B] border border-gray-700 text-white placeholder-gray-600 px-4 py-3 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors">
-                     </div>
-                     <div>
-                        <label class="block text-sm font-bold text-gray-300 mb-2">Fichier à téléverser</label>
-                        <input type="file" required @change="handleFileChange" class="block w-full text-sm text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-[#1E232B] file:text-blue-400 hover:file:bg-gray-800 transition-colors">
-                     </div>
-                     <div v-if="formError" class="text-sm text-red-400 bg-red-900/20 p-3 rounded-lg">{{ formError }}</div>
-                  </div>
-                  <div class="bg-[#2A313C]/50 px-6 py-4 border-t border-gray-700/50 flex flex-row-reverse gap-3">
-                     <button type="submit" :disabled="isUploading" class="rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-blue-500 transition-colors disabled:opacity-50">
-                        {{ isUploading ? 'Envoi...' : 'Confirmer le dépôt' }}
-                     </button>
-                     <button type="button" @click="closeModal" class="rounded-xl bg-[#1C2128] px-6 py-2.5 text-sm font-bold text-gray-300 hover:text-white hover:bg-gray-700/50 transition-colors border border-gray-600/50">Annuler</button>
-                  </div>
-               </form>
+                  <button type="button" @click="closeModal" class="neo-btn neo-btn-ghost px-5 py-2.5 text-sm">
+                    Annuler
+                  </button>
+                </div>
+              </form>
             </div>
-         </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </Teleport>
   </div>
 </template>
 
@@ -177,20 +229,20 @@ const mesRendus = ref([]);
 const filterMonth = ref('');
 
 const filteredRendus = computed(() => {
-    if (!filterMonth.value) return mesRendus.value;
-    return mesRendus.value.filter(r => {
-        if (!r.dateDepot) return false;
-        const d = new Date(r.dateDepot);
-        return (d.getMonth() + 1).toString() === filterMonth.value;
-    });
+  if (!filterMonth.value) return mesRendus.value;
+  return mesRendus.value.filter(r => {
+    if (!r.dateDepot) return false;
+    const d = new Date(r.dateDepot);
+    return (d.getMonth() + 1).toString() === filterMonth.value;
+  });
 });
 
 const formatDateDisplay = (dateString) => {
-    if(!dateString) return '12.09.2026 - 12:53 PM'; // default from mockup
-    const d = new Date(dateString);
-    const dateStr = d.toLocaleDateString('fr-FR').replace(/\//g, '.');
-    const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute:'2-digit' });
-    return `${dateStr} - ${timeStr}`;
+  if (!dateString) return '—';
+  const d = new Date(dateString);
+  const dateStr = d.toLocaleDateString('fr-FR');
+  const timeStr = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  return `${dateStr} · ${timeStr}`;
 };
 
 const showModal = ref(false);
@@ -199,120 +251,146 @@ const formError = ref('');
 const selectedSae = ref(null);
 const uploadData = ref({ nom: '', file: null });
 
-const UsersIcon = (props) => h('svg', { fill:'none', viewBox:'0 0 24 24', stroke:'currentColor', ...props }, [h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, d: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z' })]);
-const BoxIcon = (props) => h('svg', { fill:'none', viewBox:'0 0 24 24', stroke:'currentColor', ...props }, [h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, d: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4' })]);
-const ChartIcon = (props) => h('svg', { fill:'none', viewBox:'0 0 24 24', stroke:'currentColor', ...props }, [h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, d: 'M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z' })]);
-const RefreshIcon = (props) => h('svg', { fill:'none', viewBox:'0 0 24 24', stroke:'currentColor', ...props }, [h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, d: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15' })]);
+const UsersIcon = (props) => h('svg', { fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor', ...props }, [h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, d: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' })]);
+const BoxIcon = (props) => h('svg', { fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor', ...props }, [h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, d: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' })]);
+const ChartIcon = (props) => h('svg', { fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor', ...props }, [h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, d: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2' })]);
+const RefreshIcon = (props) => h('svg', { fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor', ...props }, [h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, d: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15' })]);
 
 const loadDashboard = async () => {
-    try {
-        const res = await api.get('/dashboard/etudiant');
-        saes.value = res.data.saes || [];
-        mesRendus.value = res.data.rendus || [];
-    } catch (error) {
-        console.error('Erreur API Dashboard Etudiant', error);
-        toast.error("Erreur lors du chargement des données.");
-    } finally {
-        isLoading.value = false;
-    }
+  try {
+    const res = await api.get('/dashboard/etudiant');
+    saes.value = res.data.saes || [];
+    mesRendus.value = res.data.rendus || [];
+  } catch (error) {
+    console.error('Erreur API Dashboard Etudiant', error);
+    toast.error("Erreur lors du chargement des données.");
+  } finally {
+    isLoading.value = false;
+  }
 };
 
 onMounted(() => {
-    loadDashboard();
+  loadDashboard();
 });
 
 const shortName = (titre) => {
-    if(!titre) return '';
-    return titre.split('-')[0].trim();
+  if (!titre) return '';
+  return titre.split('-')[0].trim();
 };
 
 const extractMatiere = (titre) => {
-    if(!titre) return 'Inconnue';
-    const p = titre.split('-');
-    return p.length > 1 ? p[1].trim() : titre;
+  if (!titre) return 'Inconnue';
+  const p = titre.split('-');
+  return p.length > 1 ? p[1].trim() : titre;
 };
 
-// Calcul de l'aperçu format "cartes stat"
 const saesOverview = computed(() => {
-    if (!saes.value) return [];
-    const now = new Date();
-    
-    // Simuler 4 cartes pour ressembler à la maquette
-    return saes.value.map((s, index) => {
-        const dEcheance = new Date(s.dateEcheance);
-        const aUnRendu = mesRendus.value.find(r => r.saeId === s.id);
-        
-        // Colors from mockup
-        let colorBg = 'bg-blue-600'; // Primary blue (aligned with Bostocampus)
-        let icon = UsersIcon;
-        let pStatus = 'Rendue';
-        let sKey = 'rendues';
-        
-        if (index === 1) { colorBg = 'bg-blue-500'; icon = BoxIcon; pStatus = 'A venir'; sKey = 'a-venir'; }
-        else if (index === 2) { colorBg = 'bg-blue-700'; icon = ChartIcon; pStatus = 'En correction'; sKey = 'en-correction'; }
-        else if (index === 3) { colorBg = 'bg-blue-400'; icon = RefreshIcon; pStatus = 'En correction'; sKey = 'en-correction'; }
-        else if (!aUnRendu) { colorBg = 'bg-blue-500'; icon = BoxIcon; pStatus = 'A venir'; sKey = 'a-venir'; }
+  if (!saes.value) return [];
+  const now = new Date();
 
-        return { 
-            ...s, 
-            shortTitre: shortName(s.titre),
-            statusText: pStatus, 
-            statusKey: sKey,
-            icon: icon, 
-            iconBg: colorBg,
-        };
-    }).slice(0, 4); // Limiter à 4
+  return saes.value.map((s) => {
+    const dEcheance = s.dateEcheance ? new Date(s.dateEcheance) : null;
+    const aUnRendu = mesRendus.value.some(r => r.saeId === s.id);
+
+    let colorBg = 'bg-[#D8F3DC] text-[#1B4332]';
+    let badgeClass = 'bg-[#D8F3DC] text-[#1B4332]';
+    let icon = UsersIcon;
+    let pStatus = 'Rendue';
+    let sKey = 'rendues';
+
+    if (!aUnRendu && dEcheance && dEcheance < now) {
+      colorBg = 'bg-[#FFE5DC] text-[#9B2226]';
+      badgeClass = 'bg-[#FFE5DC] text-[#9B2226]';
+      icon = ChartIcon;
+      pStatus = 'En correction';
+      sKey = 'en-correction';
+    } else if (!aUnRendu) {
+      colorBg = 'bg-[#FFF5CF] text-[#141414]';
+      badgeClass = 'bg-[#FFF5CF] text-[#141414]';
+      icon = BoxIcon;
+      pStatus = 'À venir';
+      sKey = 'a-venir';
+    }
+
+    return {
+      ...s,
+      shortTitre: shortName(s.titre),
+      statusText: pStatus,
+      statusKey: sKey,
+      icon,
+      iconBg: colorBg,
+      badgeClass
+    };
+  }).slice(0, 4);
 });
 
 const featuredSae = computed(() => {
-    if(saes.value.length >= 1) {
-        return saes.value[0]; // La maquette affiche la première en grand
-    }
-    return null;
+  if (saes.value.length === 0) return null;
+  const now = new Date();
+  const upcomingUnsubmitted = saes.value.find(s =>
+    !mesRendus.value.some(r => r.saeId === s.id) &&
+    s.dateEcheance && new Date(s.dateEcheance) >= now
+  );
+  if (upcomingUnsubmitted) return upcomingUnsubmitted;
+
+  const anyUnsubmitted = saes.value.find(s => !mesRendus.value.some(r => r.saeId === s.id));
+  return anyUnsubmitted || saes.value[0];
 });
 
 const featuredProgress = computed(() => {
-    return 72; // Mock statique 
+  if (!featuredSae.value) return 0;
+  const hasSubmission = mesRendus.value.some(r => r.saeId === featuredSae.value.id);
+  if (hasSubmission) return 100;
+  const hasConsignes = (featuredSae.value.documents || []).length > 0;
+  return hasConsignes ? 50 : 25;
+});
+
+const featuredProgressLabel = computed(() => {
+  if (!featuredSae.value) return '';
+  const hasSubmission = mesRendus.value.some(r => r.saeId === featuredSae.value.id);
+  if (hasSubmission) return 'Travail déposé';
+  const hasConsignes = (featuredSae.value.documents || []).length > 0;
+  return hasConsignes ? 'Consignes disponibles' : 'En attente de dépôt';
 });
 
 const openUploadModal = (sae) => {
-    formError.value = '';
-    uploadData.value = { nom: '', file: null };
-    selectedSae.value = sae;
-    showModal.value = true;
+  formError.value = '';
+  uploadData.value = { nom: '', file: null };
+  selectedSae.value = sae;
+  showModal.value = true;
 };
 
 const closeModal = () => { showModal.value = false; };
 
 const handleFileChange = (e) => {
-    uploadData.value.file = e.target.files[0];
+  uploadData.value.file = e.target.files[0];
 };
 
 const submitUpload = async () => {
-    if (!uploadData.value.file) {
-        formError.value = "Un fichier est requis.";
-        return;
-    }
-    isUploading.value = true;
-    formError.value = '';
-    
-    const formData = new FormData();
-    formData.append('fichier', uploadData.value.file);
-    formData.append('nom', uploadData.value.nom);
-    formData.append('type', 'rendu');
-    formData.append('saeId', selectedSae.value.id);
-    
-    try {
-        await api.post('/documents', formData, {
-            headers: { 'Content-Type': 'multipart/form-data' }
-        });
-        toast.success("Document déposé avec succès !");
-        closeModal();
-        await loadDashboard(); // Rafraîchir les données
-    } catch (error) {
-        formError.value = error.response?.data?.message || "Erreur de téléversement.";
-    } finally {
-        isUploading.value = false;
-    }
+  if (!uploadData.value.file) {
+    formError.value = "Un fichier est requis.";
+    return;
+  }
+  isUploading.value = true;
+  formError.value = '';
+
+  const formData = new FormData();
+  formData.append('fichier', uploadData.value.file);
+  formData.append('nom', uploadData.value.nom);
+  formData.append('type', 'rendu');
+  formData.append('saeId', selectedSae.value.id);
+
+  try {
+    await api.post('/documents', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    toast.success("Document déposé avec succès !");
+    closeModal();
+    await loadDashboard();
+  } catch (error) {
+    formError.value = error.response?.data?.message || "Erreur de téléversement.";
+  } finally {
+    isUploading.value = false;
+  }
 };
 </script>

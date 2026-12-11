@@ -19,7 +19,7 @@ api.interceptors.request.use(
   }
 );
 
-// Intercepteur de réponse : Gère les erreurs 401 et 403
+// Intercepteur de réponse : déconnecte uniquement sur 401 (session expirée/invalide)
 api.interceptors.response.use(
   (response) => {
     return response;
@@ -27,10 +27,10 @@ api.interceptors.response.use(
   (error) => {
     const isLoginRequest = error.config && error.config.url === '/login';
 
-    if (!isLoginRequest && error.response && (error.response.status === 401 || error.response.status === 403)) {
+    if (!isLoginRequest && error.response && error.response.status === 401) {
       const authStore = useAuthStore();
       authStore.logout();
-      window.location.href = '/login'; // Redirection brute si non autorisé
+      window.location.href = '/login';
     }
     return Promise.reject(error);
   }

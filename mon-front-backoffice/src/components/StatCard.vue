@@ -1,19 +1,30 @@
 <template>
-  <component 
-    :is="to ? 'router-link' : 'div'" 
+  <component
+    :is="to ? 'router-link' : 'div'"
     :to="to"
-    class="bg-[#242931] p-5 rounded-2xl shadow-lg border border-gray-700/30 flex items-center justify-between hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20 transition-all duration-300 group cursor-pointer no-underline block"
+    class="neo-card-sm p-5 flex items-start justify-between gap-4 no-underline"
+    :class="to ? 'neo-interactive cursor-pointer' : ''"
   >
-    <div class="flex flex-col h-full justify-between overflow-hidden">
-      <h4 class="text-[13px] font-bold text-gray-400 truncate mb-1">{{ title }}</h4>
-      <p class="text-2xl font-extrabold text-white">{{ value }}</p>
-      <p class="text-[11px] text-gray-500 font-medium mt-1 truncate">{{ subtitle }}</p>
+    <div class="flex flex-col justify-between min-w-0">
+      <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#524E46] truncate">
+        {{ title }}
+      </h4>
+      <p class="font-mono text-3xl font-bold text-[#141414] tabular-nums mt-2 leading-none">
+        {{ value }}
+      </p>
+      <p v-if="subtitle" class="text-xs text-[#787268] font-medium mt-2 truncate">
+        {{ subtitle }}
+      </p>
     </div>
-    
-    <div class="flex-shrink-0 ml-3 h-[52px] w-[52px] rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shadow-inner" :class="colorBoxClass">
+
+    <div
+      class="shrink-0 h-11 w-11 rounded-lg border-[1.5px] border-[#141414] flex items-center justify-center shadow-[2px_2px_0px_#141414]"
+      :class="colorBoxClass"
+    >
       <slot name="icon">
-        <!-- Default icon if none provided -->
-        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
       </slot>
     </div>
   </component>
@@ -47,14 +58,14 @@ const props = defineProps({
 
 const colorBoxClass = computed(() => {
   const colors = {
-    indigo: 'bg-[#6366F1] text-white',
-    green: 'bg-[#10B981] text-white',
-    blue: 'bg-[#3B82F6] text-white',
-    purple: 'bg-[#8B5CF6] text-white',
-    orange: 'bg-[#EAB308] text-white', // using yellow-ish orange for the "A venir" look
-    pink: 'bg-[#EC4899] text-white',
-    red: 'bg-[#EF4444] text-white',
-    gray: 'bg-gray-600 text-white'
+    indigo: 'bg-[#F4C430] text-[#141414]',
+    green: 'bg-[#D8F3DC] text-[#1B4332]',
+    blue: 'bg-[#DBEAFE] text-[#1E3A8A]',
+    purple: 'bg-[#EDE9FE] text-[#4C1D95]',
+    orange: 'bg-[#FFF5CF] text-[#141414]',
+    pink: 'bg-[#FFE5DC] text-[#9B2226]',
+    red: 'bg-[#FFE5DC] text-[#9B2226]',
+    gray: 'bg-[#EFEAD9] text-[#141414]'
   };
   return colors[props.color] || colors.indigo;
 });

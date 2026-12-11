@@ -1,1 +1,242 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --color-cream: #F6F3EA;
+  --color-cream-dark: #EFEAD9;
+  --color-cream-line: #DCD5C4;
+  --color-ink: #141414;
+  --color-ink-muted: #524E46;
+  --color-ink-subtle: #787268;
+  --color-mustard: #F4C430;
+  --color-mustard-soft: #FFF5CF;
+  --color-sage: #2D6A4F;
+  --color-sage-soft: #D8F3DC;
+  --color-coral: #E76F51;
+  --color-coral-soft: #FFE5DC;
+  --color-cobalt: #2563EB;
+  --color-cobalt-soft: #DBEAFE;
+  --color-lilac: #7C3AED;
+  --color-lilac-soft: #EDE9FE;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  /* Tactile Campus Créatif (Soft Neo-Brutalism) Utilities */
+  .neo-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid #141414;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0px #141414;
+  }
+
+  .neo-card-sm {
+    background-color: #FFFFFF;
+    border: 1.5px solid #141414;
+    border-radius: 10px;
+    box-shadow: 3px 3px 0px #141414;
+  }
+
+  .neo-card-flat {
+    background-color: #FFFFFF;
+    border: 1.5px solid #141414;
+    border-radius: 12px;
+  }
+
+  .neo-interactive {
+    transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.16s ease;
+  }
+
+  .neo-interactive:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px #141414;
+  }
+
+  .neo-interactive:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px #141414;
+  }
+
+  .neo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1.5px solid #141414;
+    border-radius: 8px;
+    font-weight: 700;
+    box-shadow: 3px 3px 0px #141414;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    cursor: pointer;
+  }
+
+  .neo-btn:hover:not(:disabled) {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 4.5px 4.5px 0px #141414;
+  }
+
+  .neo-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px #141414;
+  }
+
+  .neo-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .neo-btn-primary {
+    background-color: #F4C430;
+    color: #141414;
+  }
+
+  .neo-btn-primary:hover:not(:disabled) {
+    background-color: #F8CE4B;
+  }
+
+  .neo-btn-ink {
+    background-color: #141414;
+    color: #F6F3EA;
+  }
+
+  .neo-btn-ink:hover:not(:disabled) {
+    background-color: #27272A;
+  }
+
+  .neo-btn-sage {
+    background-color: #2D6A4F;
+    color: #FFFFFF;
+  }
+
+  .neo-btn-sage:hover:not(:disabled) {
+    background-color: #245740;
+  }
+
+  .neo-btn-coral {
+    background-color: #E76F51;
+    color: #FFFFFF;
+  }
+
+  .neo-btn-coral:hover:not(:disabled) {
+    background-color: #D85D3F;
+  }
+
+  .neo-btn-ghost {
+    background-color: #FFFFFF;
+    color: #141414;
+  }
+
+  .neo-btn-ghost:hover:not(:disabled) {
+    background-color: #EFEAD9;
+  }
+
+  .neo-input {
+    background-color: #FFFFFF;
+    border: 1.5px solid #141414;
+    border-radius: 8px;
+    color: #141414;
+    transition: box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .neo-input::placeholder {
+    color: #8A8377;
+  }
+
+  .neo-input:focus {
+    outline: none;
+    background-color: #FFFDF7;
+    box-shadow: 3px 3px 0px #141414;
+  }
+
+  .neo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1.5px solid #141414;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 1;
+    padding: 0.3rem 0.55rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* Subtle design-school notebook dot pattern (replaces AI neon blobs) */
+.bg-studio-dots {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 20, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle entry motion */
+.animate-fade-in {
+  animation: fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Crisp custom scrollbars matching the cream paper aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFEAD9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8B09E;
+  border-radius: 4px;
+  border: 2px solid #EFEAD9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #141414;
+}
+
+/* Vue3 Toastify — Campus Créatif overrides */
+.Toastify__toast {
+  border: 1.5px solid #141414 !important;
+  border-radius: 10px !important;
+  box-shadow: 4px 4px 0px #141414 !important;
+  background: #FFFFFF !important;
+  color: #141414 !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}

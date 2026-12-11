@@ -1,195 +1,272 @@
 <template>
-  <div class="space-y-6">
+  <div class="space-y-8">
     <!-- Header & Filtres -->
-    <div class="sm:flex sm:items-center sm:justify-between mb-8">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-6 border-b-[1.5px] border-[#141414]">
       <div>
-        <h2 class="text-[28px] font-bold text-white tracking-wide">Tableau de bord Enseignant</h2>
-        <p class="mt-2 text-sm text-gray-400">
-          Supervision globale, avancement des SAE et suivi des corrections.
+        <span class="neo-badge bg-[#EFEAD9] text-[#141414] mb-2">
+          {{ authStore.user?.role === 'ROLE_ADMIN' ? 'ADMINISTRATION' : 'SUPERVISION PÉDAGOGIQUE' }}
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#141414] tracking-tight">
+          {{ authStore.user?.role === 'ROLE_ADMIN' ? 'Tableau de bord Admin' : 'Tableau de bord Enseignant' }}
+        </h2>
+        <p class="mt-1.5 text-sm text-[#524E46] font-medium">
+          Supervision globale, avancement réel des SAE et suivi des livrables déposés.
         </p>
       </div>
-      
-      <div class="mt-4 sm:mt-0 flex flex-wrap gap-3">
-        <select v-model="filterSemestre" class="bg-[#242931] border border-gray-700/80 text-gray-300 rounded-xl px-4 py-2.5 text-sm focus:ring-1 focus:ring-blue-500 outline-none shadow-sm transition-colors hover:border-gray-500 cursor-pointer appearance-none min-w-[160px]">
+
+      <div class="flex flex-wrap gap-2.5">
+        <select
+          v-model="filterSemestre"
+          class="neo-input px-3.5 py-2 text-xs font-semibold cursor-pointer min-w-[148px]"
+        >
           <option value="">Tous les semestres</option>
           <option value="1">Semestre 1</option>
           <option value="2">Semestre 2</option>
           <option value="3">Semestre 3</option>
           <option value="4">Semestre 4</option>
+          <option value="5">Semestre 5</option>
+          <option value="6">Semestre 6</option>
         </select>
-        
-        <select v-model="filterGroupe" class="bg-[#242931] border border-gray-700/80 text-gray-300 rounded-xl px-4 py-2.5 text-sm focus:ring-1 focus:ring-blue-500 outline-none shadow-sm transition-colors hover:border-gray-500 cursor-pointer appearance-none min-w-[160px]">
-          <option value="">Tous les groupes</option>
-          <option value="A">Groupe A</option>
-          <option value="B">Groupe B</option>
-          <option value="C">Groupe C</option>
+
+        <select
+          v-model="filterAnnee"
+          class="neo-input px-3.5 py-2 text-xs font-semibold cursor-pointer min-w-[148px]"
+        >
+          <option value="">Toutes les années</option>
+          <option v-for="annee in availableYears" :key="annee" :value="annee">{{ annee }}</option>
         </select>
-        
-        <select v-model="filterEtat" class="bg-[#242931] border border-gray-700/80 text-gray-300 rounded-xl px-4 py-2.5 text-sm focus:ring-1 focus:ring-blue-500 outline-none shadow-sm transition-colors hover:border-gray-500 cursor-pointer appearance-none min-w-[160px]">
+
+        <select
+          v-model="filterEtat"
+          class="neo-input px-3.5 py-2 text-xs font-semibold cursor-pointer min-w-[148px]"
+        >
           <option value="">Tous les états</option>
           <option value="en_cours">En cours</option>
           <option value="a_corriger">À corriger</option>
-          <option value="cloture">Clôturé</option>
         </select>
       </div>
     </div>
 
     <!-- Skeletons (Chargement) -->
     <div v-if="isLoading" class="space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div v-for="i in 4" :key="i" class="bg-[#242931] h-[100px] rounded-2xl animate-pulse"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div v-for="i in 4" :key="i" class="neo-card-flat h-[112px] bg-[#EFEAD9] animate-pulse"></div>
       </div>
-      <div class="bg-[#242931] h-[300px] rounded-3xl animate-pulse"></div>
+      <div class="neo-card-flat h-[300px] bg-[#EFEAD9] animate-pulse"></div>
     </div>
 
     <!-- Contenu Principal -->
     <div v-else class="space-y-8">
-      
-      <!-- Stats Row : KPI Enseignant -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard 
-          title="SAE Supervisées" 
-          :value="filteredSaes.length || '0'" 
-          subtitle="Au total sur ce portail"
+      <!-- Stats Row : KPI réels -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <StatCard
+          title="SAE Supervisées"
+          :value="filteredSaes.length"
+          subtitle="Sur ce filtre actuel"
           color="blue"
-        >
-          <template #icon>
-            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-          </template>
-        </StatCard>
-        
-        <StatCard 
-          title="Groupes d'étudiants" 
-          value="12" 
-          subtitle="Répartis sur vos cours"
-          color="purple"
-        >
-          <template #icon>
-            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-          </template>
-        </StatCard>
-
-        <StatCard 
-          title="Dépôts en attente" 
-          value="8" 
-          subtitle="Rendus à évaluer"
-          color="orange"
           :to="`${basePath}/sae`"
         >
           <template #icon>
-             <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd" /></svg>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
           </template>
         </StatCard>
 
-        <StatCard 
-          title="Taux de complétion" 
-          value="68%" 
-          subtitle="Avancement global moyen"
+        <StatCard
+          title="Étudiants assignés"
+          :value="uniqueStudentsCount"
+          subtitle="Répartis sur les SAE"
+          color="purple"
+        >
+          <template #icon>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </template>
+        </StatCard>
+
+        <StatCard
+          title="Rendus déposés"
+          :value="filteredSubmissions.length"
+          subtitle="Livrables étudiants reçus"
+          color="orange"
+          :to="authStore.user?.role === 'ROLE_PROF' ? '/teacher/documents' : `${basePath}/sae`"
+        >
+          <template #icon>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </template>
+        </StatCard>
+
+        <StatCard
+          title="Taux de remise"
+          :value="`${globalCompletionRate}%`"
+          subtitle="Rendus / étudiants assignés"
           color="green"
         >
           <template #icon>
-            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
           </template>
         </StatCard>
       </div>
 
-      <!-- Vue Globale par SAE (Progressions) -->
-      <div class="bg-[#242931] rounded-3xl border border-gray-700/50 shadow-xl p-8 relative overflow-hidden">
-        <h3 class="text-xl font-bold text-white mb-6 tracking-wide">Vue Globale & Avancement</h3>
-        
-        <div v-if="filteredSaes.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Card de progression SAE dynamique -->
-          <div v-for="(sae, i) in filteredSaes.slice(0,6)" :key="sae.id" class="bg-[#1C2128] rounded-2xl p-6 border border-gray-700/60 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-900/10 transition-all group">
-            <div class="flex justify-between items-start mb-5">
-               <div class="max-w-[70%]">
-                  <h4 class="text-white font-bold text-lg leading-tight truncate" :title="sae.titre">{{ sae.titre }}</h4>
-                  <p class="text-gray-400 text-xs mt-1 font-medium">Échéance: {{ formatDateShort(sae.dateEcheance) || 'Non spécifiée' }}</p>
-               </div>
-               <span class="bg-blue-500/10 text-blue-400 text-[11px] uppercase tracking-wider font-bold px-2.5 py-1 rounded-md border border-blue-500/20" :class="{ 'bg-orange-500/10 text-orange-400 border-orange-500/20': sae._etat === 'a_corriger', 'bg-gray-500/10 text-gray-400 border-gray-500/20': sae._etat === 'cloture'}">{{ sae._etat === 'en_cours' ? 'En cours' : (sae._etat === 'a_corriger' ? 'À corriger' : 'Clôturé') }}</span>
-            </div>
-            
-            <div class="mt-4">
-              <div class="flex justify-between text-xs mb-2 font-bold uppercase tracking-wider">
-                <span class="text-gray-500">Validation Groupes</span>
-                <span class="text-gray-300">{{ 60 + (i * 10) }}%</span>
+      <!-- Vue Globale par SAE (Progressions réelles) -->
+      <section class="neo-card-sm overflow-hidden">
+        <div class="px-6 py-4 bg-[#EFEAD9] border-b-[1.5px] border-[#141414] flex items-center justify-between gap-4">
+          <h3 class="font-display text-lg font-bold text-[#141414]">Vue globale & avancement</h3>
+          <span class="font-mono text-xs font-semibold text-[#524E46]">
+            {{ Math.min(filteredSaes.length, 6) }} / {{ filteredSaes.length }} affichées
+          </span>
+        </div>
+
+        <div v-if="filteredSaes.length > 0" class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 bg-white">
+          <div
+            v-for="sae in filteredSaes.slice(0, 6)"
+            :key="sae.id"
+            class="bg-[#F6F3EA] rounded-xl p-5 border-[1.5px] border-[#141414] neo-interactive flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex justify-between items-start gap-3 mb-4">
+                <div class="min-w-0">
+                  <h4 class="font-display text-[#141414] font-bold text-base leading-snug truncate" :title="sae.titre">
+                    {{ sae.titre }}
+                  </h4>
+                  <p class="font-mono text-[11px] text-[#524E46] mt-1">
+                    S{{ sae.semestre }} · Échéance : {{ formatDateShort(sae.dateEcheance) || 'Non spécifiée' }}
+                  </p>
+                </div>
+                <span
+                  class="neo-badge shrink-0"
+                  :class="sae._etat === 'en_cours'
+                    ? 'bg-[#D8F3DC] text-[#1B4332]'
+                    : 'bg-[#FFE5DC] text-[#9B2226]'"
+                >
+                  {{ sae._etat === 'en_cours' ? 'En cours' : 'À corriger' }}
+                </span>
               </div>
-              <div class="h-2.5 w-full bg-[#111418] rounded-full overflow-hidden border border-gray-800">
-                <div class="h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full shadow-[0_0_8px_rgba(59,130,246,0.5)] transition-all duration-1000" :style="`width: ${60 + (i * 10)}%`"></div>
+
+              <div class="mt-4">
+                <div class="flex justify-between font-mono text-[11px] mb-1.5 font-semibold uppercase tracking-wider">
+                  <span class="text-[#524E46]">Taux de remise</span>
+                  <span class="text-[#141414] tabular-nums">{{ sae._progress }}%</span>
+                </div>
+                <div class="h-3 w-full bg-white rounded-md overflow-hidden border-[1.5px] border-[#141414]">
+                  <div
+                    class="h-full bg-[#F4C430] transition-all duration-700"
+                    :class="sae._progress > 0 && sae._progress < 100 ? 'border-r-[1.5px] border-[#141414]' : ''"
+                    :style="`width: ${sae._progress}%`"
+                  ></div>
+                </div>
               </div>
             </div>
-            
-            <div class="mt-6 pt-5 border-t border-gray-800 flex justify-between items-center text-sm">
-               <span class="text-gray-400 font-medium"><strong class="text-white">{{ 2 + i }}</strong> rendus reçus</span>
-               <router-link :to="`${basePath}/sae/${sae.id}`" class="text-gray-400 group-hover:text-blue-400 font-bold transition-colors flex items-center">
-                 Détails 
-                 <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-               </router-link>
+
+            <div class="mt-5 pt-4 border-t border-[#DCD5C4] flex justify-between items-center text-xs">
+              <span class="text-[#524E46] font-medium">
+                <strong class="font-mono text-[#141414]">{{ sae._rendusCount }}</strong>
+                rendu{{ sae._rendusCount > 1 ? 's' : '' }}
+                <span v-if="sae._studentsCount > 0" class="text-[#787268]"> / {{ sae._studentsCount }} étud.</span>
+              </span>
+              <router-link
+                :to="`${basePath}/sae/${sae.id}`"
+                class="font-mono font-semibold text-[#141414] underline decoration-2 decoration-[#F4C430] underline-offset-4 hover:text-[#2D6A4F] transition-colors"
+              >
+                Détails →
+              </router-link>
             </div>
           </div>
         </div>
-        
-        <div v-else class="text-center py-10 text-gray-500">
-          Aucune SAE configurée pour voir l'avancement.
-        </div>
-      </div>
 
-      <!-- File de corrections (Soumissions récentes) -->
-      <div class="bg-[#242931] rounded-2xl border border-gray-700/50 shadow-xl overflow-hidden mt-8">
-        <div class="px-8 py-7 border-b border-gray-700/50 flex justify-between items-center bg-[#2A313C]/20">
-          <h3 class="text-xl font-bold text-white tracking-wide flex items-center">
-            <svg class="h-6 w-6 mr-3 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+        <div v-else class="text-center py-12 bg-white text-sm text-[#524E46] font-medium">
+          Aucune SAE ne correspond aux filtres sélectionnés.
+        </div>
+      </section>
+
+      <!-- File de corrections (Livrables réels) -->
+      <section class="neo-card-flat overflow-hidden">
+        <div class="px-6 py-4 border-b-[1.5px] border-[#141414] flex flex-wrap justify-between items-center gap-3 bg-[#EFEAD9]">
+          <h3 class="font-display text-lg font-bold text-[#141414] flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-[#E76F51] border border-[#141414]"></span>
             Derniers livrables à évaluer
           </h3>
-          <router-link :to="`${basePath}/sae`" class="bg-[#1C2128] border border-gray-700 hover:border-gray-500 text-gray-300 px-5 py-2 rounded-xl text-xs font-bold transition-all shadow-sm uppercase tracking-wider no-underline inline-block">
-            Voir tout
+          <router-link
+            :to="authStore.user?.role === 'ROLE_PROF' ? '/teacher/documents' : `${basePath}/sae`"
+            class="neo-btn neo-btn-ghost px-3.5 py-1.5 text-xs font-mono uppercase no-underline"
+          >
+            Voir tout →
           </router-link>
         </div>
-        
-        <div class="w-full overflow-x-auto pb-4">
+
+        <div class="w-full overflow-x-auto bg-white">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="text-gray-500 text-[11px] font-bold uppercase tracking-wider border-b border-gray-700/50">
-                <th class="py-4 px-8">Projet SAE concerné</th>
-                <th class="py-4 px-8">Groupe</th>
-                <th class="py-4 px-8">Date de dépôt</th>
-                <th class="py-4 px-8">Fichier joint</th>
-                <th class="py-4 px-8">Statut</th>
-                <th class="py-4 px-8 text-right">Action</th>
+              <tr class="text-[#524E46] font-mono text-[11px] font-semibold uppercase tracking-wider border-b-[1.5px] border-[#141414] bg-[#F6F3EA]">
+                <th class="py-3.5 px-6">Projet SAE concerné</th>
+                <th class="py-3.5 px-6">Étudiant</th>
+                <th class="py-3.5 px-6">Date de dépôt</th>
+                <th class="py-3.5 px-6">Fichier joint</th>
+                <th class="py-3.5 px-6">Statut SAE</th>
+                <th class="py-3.5 px-6 text-right">Action</th>
               </tr>
             </thead>
-            <tbody class="text-[14px]">
-              <tr v-for="(sae, index) in filteredSaes.slice(0,5)" :key="'sub_'+sae.id" class="border-b last:border-0 border-gray-800 hover:bg-[#2A313C]/40 transition-colors group">
-                <td class="py-4 px-8">
-                  <div class="font-bold text-gray-200 group-hover:text-blue-400 transition-colors">{{ sae.titre }}</div>
+            <tbody class="text-sm divide-y divide-[#DCD5C4]">
+              <tr
+                v-for="doc in filteredSubmissions.slice(0, 6)"
+                :key="'sub_' + doc.id"
+                class="hover:bg-[#FFFDF7] transition-colors"
+              >
+                <td class="py-4 px-6 font-bold text-[#141414]">
+                  {{ doc.sae?.titre || `SAE #${doc.saeId}` }}
                 </td>
-                <td class="py-4 px-8 text-gray-400 font-medium">Groupe {{ sae._groupe }}</td>
-                <td class="py-4 px-8 text-gray-500 text-sm">Aujourd'hui, {{ 10 + index }}:{{ 15 + index*5 }}</td>
-                <td class="py-4 px-8">
-                  <div class="flex items-center text-blue-400 cursor-pointer hover:text-blue-300">
-                    <svg class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path></svg>
-                    <span class="font-bold underline decoration-blue-500/30 underline-offset-4">livrable_final_v{{index+1}}.zip</span>
-                  </div>
+                <td class="py-4 px-6 font-medium text-[#524E46]">
+                  {{ doc.user ? `${doc.user.prenom} ${doc.user.nom}` : 'Étudiant inconnu' }}
                 </td>
-                <td class="py-4 px-8">
-                  <span class="inline-flex items-center text-xs font-bold py-1.5 px-3 rounded-full border shadow-sm"
-                        :class="sae._etat === 'en_cours' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20 shadow-blue-900/10' : (sae._etat === 'a_corriger' ? 'bg-orange-500/10 text-orange-400 border-orange-500/20 shadow-orange-900/10' : 'bg-gray-500/10 text-gray-400 border-gray-500/20 shadow-gray-900/10')">
-                    <span class="w-1.5 h-1.5 rounded-full mr-2" :class="sae._etat === 'en_cours' ? 'bg-blue-500 animate-pulse' : (sae._etat === 'a_corriger' ? 'bg-orange-500 animate-pulse' : 'bg-gray-500')"></span>
-                    {{ sae._etat === 'en_cours' ? 'En cours' : (sae._etat === 'a_corriger' ? 'À corriger' : 'Clôturé') }}
+                <td class="py-4 px-6 font-mono text-xs text-[#524E46] tabular-nums">
+                  {{ formatDateTime(doc.dateDepot) }}
+                </td>
+                <td class="py-4 px-6">
+                  <a
+                    :href="doc.cheminFichier"
+                    target="_blank"
+                    class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#141414] hover:text-[#2D6A4F] transition-colors"
+                  >
+                    <svg class="h-4 w-4 text-[#524E46] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                    </svg>
+                    <span class="underline decoration-[#DCD5C4] underline-offset-4 max-w-[180px] truncate">{{ doc.nom }}</span>
+                  </a>
+                </td>
+                <td class="py-4 px-6">
+                  <span
+                    class="neo-badge"
+                    :class="getSaeStatus(doc.saeId) === 'en_cours'
+                      ? 'bg-[#D8F3DC] text-[#1B4332]'
+                      : 'bg-[#FFE5DC] text-[#9B2226]'"
+                  >
+                    {{ getSaeStatus(doc.saeId) === 'en_cours' ? 'En cours' : 'À corriger' }}
                   </span>
                 </td>
-                <td class="py-4 px-8 text-right">
-                  <router-link :to="`${basePath}/sae/${sae.id}`" class="bg-[#1C2128] border border-gray-700 hover:bg-blue-600 hover:border-blue-500 hover:text-white text-gray-300 px-4 py-2 rounded-lg text-sm font-bold transition-all shadow-sm no-underline inline-block">
+                <td class="py-4 px-6 text-right">
+                  <router-link
+                    :to="`${basePath}/sae/${doc.saeId}`"
+                    class="neo-btn neo-btn-ghost px-3.5 py-1.5 text-xs no-underline"
+                  >
                     Évaluer
                   </router-link>
                 </td>
               </tr>
-              <tr v-if="filteredSaes.length === 0">
-                 <td colspan="6" class="text-center py-10 text-gray-500">Aucun livrable en attente de correction.</td>
+              <tr v-if="filteredSubmissions.length === 0">
+                <td colspan="6" class="text-center py-12 text-sm text-[#524E46] font-medium">
+                  Aucun livrable déposé pour les filtres sélectionnés.
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </template>
@@ -202,6 +279,7 @@ import StatCard from '../components/StatCard.vue';
 
 const authStore = useAuthStore();
 const saes = ref([]);
+const submissions = ref([]);
 const isLoading = ref(true);
 
 const basePath = computed(() => {
@@ -209,55 +287,105 @@ const basePath = computed(() => {
 });
 
 const filterSemestre = ref('');
-const filterGroupe = ref('');
+const filterAnnee = ref('');
 const filterEtat = ref('');
+
+const availableYears = computed(() => {
+  const years = new Set(saes.value.map(s => s.anneeUniversitaire).filter(Boolean));
+  return Array.from(years).sort().reverse();
+});
 
 const filteredSaes = computed(() => {
   return saes.value.filter(sae => {
-    let matchSemestre = true;
-    if (filterSemestre.value) {
-      matchSemestre = sae.semestre?.toString() === filterSemestre.value;
-    }
-    
-    let matchEtat = true;
-    if (filterEtat.value) {
-      matchEtat = sae._etat === filterEtat.value;
-    }
-    
-    let matchGroupe = true;
-    if (filterGroupe.value) {
-      matchGroupe = sae._groupe === filterGroupe.value;
-    }
-
-    return matchSemestre && matchEtat && matchGroupe;
+    const matchSemestre = !filterSemestre.value || String(sae.semestre) === filterSemestre.value;
+    const matchAnnee = !filterAnnee.value || sae.anneeUniversitaire === filterAnnee.value;
+    const matchEtat = !filterEtat.value || sae._etat === filterEtat.value;
+    return matchSemestre && matchAnnee && matchEtat;
   });
 });
 
-const fetchSaes = async () => {
-  try {
-    const response = await api.get('/sae');
-    const loadedSaes = response.data.data || response.data || [];
-    
-    saes.value = loadedSaes.map(sae => {
-       const isPast = new Date(sae.dateEcheance) < new Date();
-       sae._etat = isPast ? 'a_corriger' : 'en_cours';
-       sae._groupe = ['A','B','C'][sae.id % 3];
-       return sae;
+const filteredSaeIds = computed(() => new Set(filteredSaes.value.map(s => s.id)));
+
+const filteredSubmissions = computed(() => {
+  return submissions.value.filter(doc => filteredSaeIds.value.has(doc.saeId));
+});
+
+const uniqueStudentsCount = computed(() => {
+  const ids = new Set();
+  filteredSaes.value.forEach(sae => {
+    (sae.users || []).forEach(u => {
+      if (u.role === 'ROLE_USER') ids.add(u.id);
     });
+  });
+  return ids.size;
+});
+
+const globalCompletionRate = computed(() => {
+  let totalExpected = 0;
+  let totalSubmitted = 0;
+  filteredSaes.value.forEach(sae => {
+    totalExpected += sae._studentsCount;
+    totalSubmitted += Math.min(sae._rendusCount, sae._studentsCount || sae._rendusCount);
+  });
+  if (totalExpected === 0) return totalSubmitted > 0 ? 100 : 0;
+  return Math.min(Math.round((totalSubmitted / totalExpected) * 100), 100);
+});
+
+const getSaeStatus = (saeId) => {
+  const found = saes.value.find(s => s.id === saeId);
+  return found ? found._etat : 'en_cours';
+};
+
+const fetchDashboardData = async () => {
+  try {
+    const [resSaes, resDocs] = await Promise.all([
+      api.get('/sae'),
+      api.get('/documents')
+    ]);
+
+    const loadedSaes = resSaes.data.data || resSaes.data || [];
+    const loadedDocs = resDocs.data.data || resDocs.data || [];
+
+    const now = new Date();
+    saes.value = loadedSaes.map(sae => {
+      const isPast = sae.dateEcheance ? new Date(sae.dateEcheance) < now : false;
+      const rendus = (sae.documents || []).filter(d => d.type === 'rendu');
+      const students = (sae.users || []).filter(u => u.role === 'ROLE_USER');
+      const progress = students.length > 0
+        ? Math.min(Math.round((rendus.length / students.length) * 100), 100)
+        : (rendus.length > 0 ? 100 : 0);
+
+      return {
+        ...sae,
+        _etat: isPast ? 'a_corriger' : 'en_cours',
+        _rendusCount: rendus.length,
+        _studentsCount: students.length,
+        _progress: progress
+      };
+    });
+
+    submissions.value = loadedDocs
+      .filter(doc => doc.type === 'rendu')
+      .sort((a, b) => new Date(b.dateDepot || 0) - new Date(a.dateDepot || 0));
   } catch (error) {
-    console.error('Erreur lors du chargement des SAE:', error);
+    console.error('Erreur lors du chargement du tableau de bord:', error);
   } finally {
     isLoading.value = false;
   }
 };
 
 onMounted(() => {
-  fetchSaes();
+  fetchDashboardData();
 });
 
 const formatDateShort = (dateString) => {
   if (!dateString) return '';
+  return new Date(dateString).toLocaleDateString('fr-FR');
+};
+
+const formatDateTime = (dateString) => {
+  if (!dateString) return '—';
   const d = new Date(dateString);
-  return `${d.getDate().toString().padStart(2, '0')}/${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getFullYear().toString().substring(2)}`;
+  return `${d.toLocaleDateString('fr-FR')} · ${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
 };
 </script>

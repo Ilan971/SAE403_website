@@ -1,64 +1,71 @@
 <template>
-  <div class="space-y-6">
-    <div class="sm:flex sm:items-center sm:justify-between mb-8">
+  <div class="space-y-7">
+    <!-- Header -->
+    <div class="pb-6 border-b-[1.5px] border-[#141414] flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-3xl font-extrabold text-white tracking-tight">Mes Notes & Appréciations</h2>
-        <p class="mt-2 text-sm text-gray-400">Consultez l'historique de vos évaluations pour chaque SAE.</p>
+        <span class="neo-badge bg-[#FFF5CF] text-[#141414] mb-2">RELEVÉ D'ÉVALUATIONS</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#141414] tracking-tight">Mes Notes & Appréciations</h2>
+        <p class="mt-1.5 text-sm text-[#524E46] font-medium">Consultez l'historique de vos évaluations pour chaque SAE.</p>
+      </div>
+      <div v-if="!isLoading && notes.length > 0" class="neo-card-sm px-4 py-2 bg-[#FFF5CF]">
+        <span class="font-mono text-xs font-semibold text-[#524E46] uppercase mr-2">Notes reçues :</span>
+        <span class="font-mono text-sm font-bold text-[#141414] tabular-nums">{{ notes.length }}</span>
       </div>
     </div>
 
     <!-- Squelette de chargement -->
-    <div v-if="isLoading" class="space-y-4">
-      <div v-for="i in 3" :key="i" class="h-24 bg-gray-800 rounded-xl animate-pulse"></div>
+    <div v-if="isLoading" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div v-for="i in 3" :key="i" class="neo-card-flat h-56 bg-[#EFEAD9] animate-pulse"></div>
     </div>
 
     <!-- Liste des notes -->
     <div v-else-if="notes.length > 0" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-      <div v-for="note in notes" :key="note.id" class="bg-[#242931] border border-gray-700/50 rounded-2xl p-6 shadow-lg hover:border-gray-600 transition-colors flex flex-col h-full">
-        <div class="flex justify-between items-start mb-4">
-          <div>
-            <h3 class="text-lg font-bold text-white mb-1">{{ note.sae.titre }}</h3>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
+      <article v-for="note in notes" :key="note.id" class="neo-card-sm p-6 flex flex-col h-full bg-white">
+        <div class="flex justify-between items-start gap-4 mb-5">
+          <div class="min-w-0">
+            <span class="neo-badge bg-[#EFEAD9] text-[#141414] mb-2">
               Semestre {{ note.sae.semestre }}
             </span>
+            <h3 class="font-display text-lg font-bold text-[#141414] leading-snug">{{ note.sae.titre }}</h3>
           </div>
-          <div class="flex flex-col items-end">
-            <div class="flex items-baseline gap-1">
-              <span class="text-3xl font-extrabold text-white">{{ note.valeur }}</span>
-              <span class="text-gray-500 font-bold">/20</span>
-            </div>
+          <div
+            class="shrink-0 px-3 py-2 rounded-lg border-[1.5px] border-[#141414] shadow-[2px_2px_0px_#141414] text-center"
+            :class="Number(note.valeur) >= 12 ? 'bg-[#D8F3DC] text-[#1B4332]' : (Number(note.valeur) >= 10 ? 'bg-[#FFF5CF] text-[#141414]' : 'bg-[#FFE5DC] text-[#9B2226]')"
+          >
+            <span class="font-mono text-2xl font-extrabold tabular-nums">{{ note.valeur }}</span>
+            <span class="font-mono text-xs font-bold opacity-70">/20</span>
           </div>
         </div>
 
-        <div class="flex-1 bg-[#1E232B] rounded-xl p-4 border border-gray-700/50 mt-2 mb-4 relative group">
-          <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Commentaire du professeur</p>
-          <p class="text-sm text-gray-300 leading-relaxed min-h-[60px]">
+        <div class="flex-1 bg-[#F6F3EA] rounded-lg p-4 border-[1.5px] border-[#141414] mb-5">
+          <p class="font-mono text-[10px] font-semibold text-[#524E46] uppercase tracking-wider mb-1.5">Commentaire du professeur</p>
+          <p class="text-sm text-[#141414] leading-relaxed min-h-[56px]">
             <span v-if="note.commentaire">{{ note.commentaire }}</span>
-            <span v-else class="text-gray-500 italic">Aucun commentaire n'a été laissé pour ce travail.</span>
+            <span v-else class="text-[#787268] italic">Aucun commentaire n'a été laissé pour ce travail.</span>
           </p>
         </div>
 
-        <div class="mt-auto flex items-center justify-between border-t border-gray-700/50 pt-4">
-          <div class="flex items-center gap-2">
-            <div class="h-6 w-6 rounded-full bg-gray-700 flex items-center justify-center text-xs font-bold text-gray-300">
+        <div class="mt-auto flex items-center justify-between border-t border-[#DCD5C4] pt-4 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="h-7 w-7 rounded-md bg-[#2D6A4F] text-white border border-[#141414] flex items-center justify-center font-mono text-[11px] font-bold shrink-0">
               {{ note.prof.prenom.charAt(0) }}{{ note.prof.nom.charAt(0) }}
             </div>
-            <span class="text-xs text-gray-400">Évalué par {{ note.prof.prenom }} {{ note.prof.nom }}</span>
+            <span class="text-[#524E46] font-semibold truncate">{{ note.prof.prenom }} {{ note.prof.nom }}</span>
           </div>
-          <span class="text-xs font-medium text-gray-500">{{ formatDate(note.dateNotation) }}</span>
+          <span class="font-mono text-[11px] text-[#787268] shrink-0">{{ formatDate(note.dateNotation) }}</span>
         </div>
-      </div>
+      </article>
     </div>
 
     <!-- État vide -->
-    <div v-else class="bg-[#242931] border border-gray-700/50 rounded-2xl p-12 text-center shadow-lg">
-      <div class="w-20 h-20 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4">
-        <svg class="w-10 h-10 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    <div v-else class="neo-card-flat p-14 text-center bg-white">
+      <div class="w-14 h-14 mx-auto bg-[#EFEAD9] border-[1.5px] border-[#141414] rounded-xl flex items-center justify-center mb-4 shadow-[2px_2px_0px_#141414]">
+        <svg class="w-7 h-7 text-[#141414]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
       </div>
-      <h3 class="text-lg font-bold text-white mb-2">Aucune note pour le moment</h3>
-      <p class="text-sm text-gray-400 max-w-sm mx-auto">
+      <h3 class="font-display text-xl font-bold text-[#141414] mb-1.5">Aucune note pour le moment</h3>
+      <p class="text-sm text-[#524E46] max-w-sm mx-auto">
         Vos professeurs n'ont pas encore évalué vos travaux. Les notes et appréciations apparaîtront ici dès qu'elles seront disponibles.
       </p>
     </div>
