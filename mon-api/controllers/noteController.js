@@ -1,11 +1,21 @@
 const prisma = require('../utils/prismaClient');
 
-// GET /notes/sae/:saeId — Récupérer toutes les notes d'une SAE
+// GET /notes/sae/:saeId — Récupérer les notes d'une SAE (filtré par étudiant pour ROLE_USER)
 exports.getBySae = async (req, res) => {
     try {
-        const saeId = parseInt(req.params.saeId);
+        const saeId = parseInt(req.params.saeId, 10);
+        if (Number.isNaN(saeId)) {
+            return res.status(400).json({ message: 'Identifiant SAE invalide.' });
+        }
+
+        // Anti-IDOR : un étudiant ne voit que sa propre note sur la SAE
+        const where = { saeId };
+        if (req.user.role === 'ROLE_USER') {
+            where.etudiantId = req.user.id;
+        }
+
         const notes = await prisma.note.findMany({
-            where: { saeId },
+            where,
             include: {
                 etudiant: { select: { id: true, nom: true, prenom: true, email: true } },
                 prof: { select: { id: true, nom: true, prenom: true } }
@@ -14,7 +24,8 @@ exports.getBySae = async (req, res) => {
         });
         res.json(notes);
     } catch (error) {
-        res.status(500).json({ message: 'Erreur serveur', error: error.message });
+        console.error('Erreur lecture notes SAE:', error);
+        res.status(500).json({ message: 'Erreur serveur' });
     }
 };
 
@@ -22,26 +33,27 @@ exports.getBySae = async (req, res) => {
 exports.upsert = async (req, res) => {
     try {
         const { saeId, etudiantId, valeur, commentaire, dateNotation } = req.body;
-        
-        if (valeur < 0 || valeur > 20) {
+        const numericValue = parseFloat(valeur);
+
+        if (Number.isNaN(numericValue) || numericValue < 0 || numericValue > 20) {
             return res.status(400).json({ message: 'La note doit être entre 0 et 20.' });
         }
 
         const note = await prisma.note.upsert({
             where: {
-                saeId_etudiantId: { saeId: parseInt(saeId), etudiantId: parseInt(etudiantId) }
+                saeId_etudiantId: { saeId: parseInt(saeId, 10), etudiantId: parseInt(etudiantId, 10) }
             },
             update: {
-                valeur: parseFloat(valeur),
+                valeur: numericValue,
                 commentaire: commentaire || null,
                 profId: req.user.id,
                 dateNotation: dateNotation ? new Date(dateNotation) : new Date()
             },
             create: {
-                saeId: parseInt(saeId),
-                etudiantId: parseInt(etudiantId),
+                saeId: parseInt(saeId, 10),
+                etudiantId: parseInt(etudiantId, 10),
                 profId: req.user.id,
-                valeur: parseFloat(valeur),
+                valeur: numericValue,
                 commentaire: commentaire || null,
                 dateNotation: dateNotation ? new Date(dateNotation) : new Date()
             },
@@ -53,25 +65,34 @@ exports.upsert = async (req, res) => {
 
         res.json(note);
     } catch (error) {
-        res.status(400).json({ message: 'Erreur lors de la notation', error: error.message });
+        console.error('Erreur notation:', error);
+        res.status(400).json({ message: 'Erreur lors de la notation' });
     }
 };
 
 // DELETE /notes/:id — Supprimer une note
 exports.delete = async (req, res) => {
     try {
-        await prisma.note.delete({ where: { id: parseInt(req.params.id) } });
+        const noteId = parseInt(req.params.id, 10);
+        if (Number.isNaN(noteId)) {
+            return res.status(400).json({ message: 'Identifiant de note invalide.' });
+        }
+        await prisma.note.delete({ where: { id: noteId } });
         res.json({ message: 'Note supprimée.' });
     } catch (error) {
-        res.status(500).json({ message: 'Erreur lors de la suppression', error: error.message });
+        console.error('Erreur suppression note:', error);
+        res.status(500).json({ message: 'Erreur lors de la suppression' });
     }
 };
 
 // GET /notes/etudiant/:etudiantId — Récupérer toutes les notes d'un étudiant
 exports.getByStudent = async (req, res) => {
     try {
-        const etudiantId = parseInt(req.params.etudiantId);
-        
+        const etudiantId = parseInt(req.params.etudiantId, 10);
+        if (Number.isNaN(etudiantId)) {
+            return res.status(400).json({ message: 'Identifiant étudiant invalide.' });
+        }
+
         // Sécurité : un étudiant ne peut voir que ses propres notes
         if (req.user.role === 'ROLE_USER' && req.user.id !== etudiantId) {
             return res.status(403).json({ message: 'Accès interdit' });
@@ -87,6 +108,7 @@ exports.getByStudent = async (req, res) => {
         });
         res.json(notes);
     } catch (error) {
-        res.status(500).json({ message: 'Erreur serveur', error: error.message });
+        console.error('Erreur lecture notes étudiant:', error);
+        res.status(500).json({ message: 'Erreur serveur' });
     }
 };

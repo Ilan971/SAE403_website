@@ -1,0 +1,31 @@
+name: DevSecOps Security Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  security-api:
+    name: "DevSecOps API (mon-api)"
+    uses: Ilan971/devsecops-pipeline-lab/.github/workflows/reusable-devsecops.yml@main
+    with:
+      node-version: "24"
+      working-directory: mon-api
+      sast-path: mon-api
+      audit-level: high
+      run-tests: false
+
+  security-frontend:
+    name: "DevSecOps Frontend (mon-front-backoffice)"
+    uses: Ilan971/devsecops-pipeline-lab/.github/workflows/reusable-devsecops.yml@main
+    with:
+      node-version: "24"
+      working-directory: mon-front-backoffice
+      sast-path: mon-front-backoffice/src
+      audit-level: high
+      run-tests: false
